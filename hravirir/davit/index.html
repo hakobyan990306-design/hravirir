@@ -181,8 +181,7 @@ window.INVITE = {
   date: "2026-12-11T18:00",
   // 28.11՝ տեքստում ավելացավ ատամհատիկը, երգ (Aram MP3 — Փոքրիկ) և հարցաթերթիկ (տիրոջ խնդրանքով)
   text: { hy: "Մեր փոքրիկ հրաշքը դարձավ մեկ տարեկան։ Սիրով հրավիրում ենք Ձեզ՝ միասին տոնելու Դավիթի կյանքի առաջին գեղեցիկ տարեդարձը և ատամհատիկը՝ լի ժպիտներով, ջերմությամբ և անմոռանալի պահերով։" },
-  music: "song.mp3",
-  musicStart: 32.4,   // կրկներգից՝ «Իմ բարի պուճուր, իմ օդ ու ջուր…» (տիրոջ ֆայլը, 28.11)
+  music: "song.m4a",   // տիրոջ ֆայլը՝ կտրված կրկներգից («Իմ բարի պուճուր, իմ օդ ու ջուր…»), 28.11
   rsvp: { deadline: "2026-12-06", key: "davit" },
   venue: { place: "Ֆելիչի", kind: "ԲԱՆԿԵՏԱՅԻՆ ՍՐԱՀ", address: "Երևան, Բագրևանդի փ. 110",
     map: "https://yandex.ru/navi/org/felichi/217656861365?si=tqy1fhxrx331mah0tfrg33132w" }
@@ -318,10 +317,6 @@ window.INVITE = {
   function open() {
     var e = document.getElementById("env"); if (e.classList.contains("go")) return;
     K.music.play();
-    // երգը սկսվում է կրկներգից (C.musicStart), կրկնվելիս էլ՝ նույն տեղից
-    var au = K.music.audio, st = C.musicStart || 0;
-    if (au && st) { var seek = function () { if (au.currentTime < st - .3) au.currentTime = st; };
-      ["loadedmetadata", "playing", "timeupdate"].forEach(function (ev) { au.addEventListener(ev, seek); }); seek(); }
     e.classList.add("go"); document.body.insertAdjacentHTML("beforeend", balloons());
     setTimeout(function () { e.classList.add("out"); document.body.classList.remove("locked"); opened = true; K.reveal();
       document.getElementById("app").insertAdjacentHTML("beforeend", K.chrome()); K.bindChrome(render); }, 1300);
