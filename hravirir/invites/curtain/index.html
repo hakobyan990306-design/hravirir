@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b070c">
+<title>Հարսանյաց հրավեր</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;500;700&family=Noto+Sans:wght@300;500;700&display=swap">
+<link rel="preload" href="../../fonts/ArmCoronetU.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../core/core.css">
+<link rel="stylesheet" href="../bw-script/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ======== «Վարագույր» — ԱՅՍՏԵՂ ԼՐԱՑՐԵՔ ՀԱՃԱԽՈՐԴԻ ՏՎՅԱԼՆԵՐԸ ========
+   cover՝ բեմի նկարը (զույգը, լավ է՝ ամբողջ հասակով, մուգ/պարզ ֆոնով), photo՝ գլխավոր նկար,
+   photos՝ տեքստերի միջև դրվող մեծ նկարները (հերթով). մնացածը՝ ինչպես «Նուար»-ում */
+window.INVITE = {
+  demo: { id: "curtain", name: "Վարագույր" },   // իրական հրավերում ջնջեք
+  langs: ["hy", "ru"],
+  names: { hy: ["Արման", "Մարիամ"], ru: ["Арман", "Мариам"] },
+  date: "2027-05-15T15:00",
+  cover: "stage.jpg",
+  coverVideo: "stage.mp4",   // բեմի վիդեո (Pexels, անվճար)
+  photo: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=1000&q=80&auto=format&fit=crop",
+  photos: [
+    "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1000&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1000&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1000&q=80&auto=format&fit=crop"
+  ],
+  invite: { hy: "Մեր հարսանիքին և ուրախ կլինենք, եթե այս երջանիկ օրը անցկացնենք Ձեզ հետ։", ru: "на нашу свадьбу и будем счастливы провести этот радостный день вместе с вами." },
+  text: { hy: "Ձեր ներկայությունն ավելի ջերմ ու ուրախ կդարձնի մեր երեկոն։", ru: "Ваше присутствие сделает наш вечер ещё теплее и радостнее." },
+  events: [
+    { time: "15:00", title: { hy: "Պսակադրության արարողություն", ru: "Обряд венчания" }, place: { hy: "Սուրբ Սարգիս եկեղեցի", ru: "Церковь Святого Саркиса" }, map: "https://yandex.ru/maps/?text=Saint+Sarkis+Cathedral+Yerevan" },
+    { time: "17:30", title: { hy: "Հարսանյաց հանդես", ru: "Свадебный банкет" }, place: { hy: "«Արաքս» ռեստորանային համալիր", ru: "Ресторанный комплекс «Аракс»" }, map: "https://yandex.ru/maps/?text=Yerevan+restaurant" }
+  ],
+  rsvp: { deadline: "2027-05-01", whatsapp: "37499741574" },
+  music: true
+};
+</script>
+<script src="../core/core.js"></script>
+<script src="../bw-script/app.js"></script>
+<script src="curtain.js"></script>
+</body>
+</html>

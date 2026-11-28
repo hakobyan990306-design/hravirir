@@ -1,0 +1,126 @@
+/* «Վարագույր» — բացումը՝ կարմիր փայլեր (մաքրվում են մատով) → թավշյա վարագույր, որը բացվում է բեմի վրա,
+   հիմնական էջը՝ «Նուար»-ի կառուցվածքով, մուգ կարմիր և ոսկեգույն */
+:root {
+  --ink: #f1dcae; --soft: #c9a98a; --gold: #e8c98b; --wine: #3b070c;
+  --k-bg: #3b070c; --k-ink: #f1dcae; --k-accent: #e8c98b;
+}
+
+/* ================= ԲԱՑՄԱՆ ԷԿՐԱՆ ================= */
+html.cur-lock, html.cur-lock body { overflow: hidden; height: 100%; }
+.cur { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #120103; outline: 0; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: opacity 1s ease; }
+.cur.bye { opacity: 0; pointer-events: none; }
+
+/* --- բեմ (վարագույրի հետևում) --- */
+.stage { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 0%, #4d0b12 0%, #1d0306 55%, #0c0102 100%); }
+.spot { position: absolute; left: 50%; top: -6%; width: 150%; height: 108%; transform: translateX(-50%); opacity: 0; transition: opacity 1.6s ease;
+  clip-path: polygon(43% 0, 57% 0, 86% 100%, 14% 100%); filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255,240,215,.42), rgba(255,226,196,.10) 75%, rgba(255,226,196,0)); }
+.cpl { position: absolute; left: 50%; bottom: 12%; width: min(84vw, 48svh, 440px); aspect-ratio: 3 / 4; transform: translateX(-50%) scale(.96);
+  background-size: cover; background-position: center 30%; filter: brightness(.45) sepia(.3) saturate(1.1); transition: filter 1.8s ease, transform 3s ease;
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%); mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%); }
+.cplv { display: block; object-fit: cover; object-position: center 35%; background: #0c0102; }
+.floor { position: absolute; left: 50%; bottom: 2%; width: 120%; height: 22%; transform: translateX(-50%); opacity: 0; transition: opacity 1.6s ease .3s;
+  background: radial-gradient(ellipse 45% 40% at 50% 50%, rgba(255,214,190,.30), transparent 70%); }
+.st-tx { position: absolute; left: 0; right: 0; top: calc(7% + env(safe-area-inset-top, 0px)); text-align: center; color: var(--gold); padding: 0 18px; }
+.st-k { font: 500 11.5px var(--sans); letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; color: #f6e5c4; opacity: 0; transition: opacity 1.2s ease; }
+.st-n { font-family: var(--script); font-size: clamp(46px, 14vw, 78px); line-height: 1.12; margin-top: 10px; text-shadow: 0 0 18px rgba(255,200,140,.45), 0 2px 10px rgba(0,0,0,.6); }
+/* անունները «գրվում» են ձախից աջ */
+.st-n span { display: block; padding: 0 .15em .1em; clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(.5,0,.3,1); }
+.st-n .amp { font-size: .5em; line-height: 1.1; transition-duration: .6s; }
+.st-d { font: 300 14px var(--sans); letter-spacing: .3em; padding-left: .3em; margin-top: 8px; color: #f6e5c4; opacity: 0; transition: opacity 1.2s ease; }
+.st-go { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff; font: 500 12px var(--sans); letter-spacing: .28em; padding: 8px 14px 0 calc(14px + .28em);
+  text-shadow: 0 1px 8px rgba(0,0,0,.7); opacity: 0; pointer-events: none; transition: opacity 1s ease 3.4s; }
+.st-go i { width: 44px; height: 44px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 50%; position: relative; animation: curbob 1.8s ease-in-out infinite; }
+.st-go i::after { content: ""; position: absolute; left: 50%; top: 45%; width: 11px; height: 11px; margin: -7px 0 0 -6px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); }
+@keyframes curbob { 50% { transform: translateY(7px); } }
+
+.cur.open .st-k { opacity: 1; transition-delay: .9s; }
+.cur.lit .spot, .cur.lit .floor { opacity: 1; }
+.cur.lit .cpl { filter: brightness(1) sepia(.12) saturate(1.05); transform: translateX(-50%) scale(1); }
+.cur.lit .st-n span { clip-path: inset(0 -10% 0 0); }
+.cur.lit .st-n span:nth-child(2) { transition-delay: 1.4s; }
+.cur.lit .st-n span:nth-child(3) { transition-delay: 1.8s; }
+.cur.lit .st-d { opacity: 1; transition-delay: 3s; }
+.cur.lit .st-go { opacity: 1; pointer-events: auto; }
+
+/* --- թավշյա վարագույր (լուսանկար). բացվելիս փեղկերը սահում և հավաքվում են եզրերին --- */
+/* ծալքերը՝ 50%-ով շատ (տիրոջ խնդրանքով, 28.11). նկարը հորիզոնական սեղմված է */
+.drape { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 3; background-size: 190% 100%; background-position: center; background-repeat: repeat-x;
+  filter: brightness(1.5) saturate(1.2) contrast(1.05); box-shadow: 0 0 40px rgba(0,0,0,.6);   /* ավելի բաց (տիրոջ խնդրանքով, 28.11) */
+  transition: filter 3.4s ease; will-change: transform; }
+.drape::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,0) 18%, rgba(0,0,0,0) 80%, rgba(0,0,0,.35)); }
+/* փայլ, որ բացվելիս սահում է կտորի վրայով */
+.drape::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,190,170,.38) 46%, rgba(255,235,220,.5) 50%, rgba(255,190,170,.38) 54%, transparent 70%) 0 0 / 300% 100% no-repeat; }
+.drape.l { left: 0; transform-origin: 0 50%; animation: swayL 6s ease-in-out infinite alternate; }
+.drape.r { right: 0; transform-origin: 100% 50%; animation: swayR 6.5s ease-in-out infinite alternate; }
+/* փակ վարագույրը թեթև օրորվում է, ինչպես իսկական կտոր */
+@keyframes swayL { from { transform: skewX(0); } to { transform: skewX(.6deg) scaleX(1.004); } }
+@keyframes swayR { from { transform: skewX(0); } to { transform: skewX(-.6deg) scaleX(1.004); } }
+/* բացում. փեղկերը քաշվում են, ներքևի մասը թեթև հետ է մնում (ալիք), հետո տեղավորվում և շարունակում օրորվել */
+@keyframes openL {
+  0% { transform: none; }
+  12% { transform: scaleX(.97) skewX(-1.5deg); }
+  40% { transform: scaleX(.66) skewX(-4deg); }
+  68% { transform: scaleX(.38) skewX(2.5deg); }
+  82% { transform: scaleX(.29) skewX(-1.2deg); }
+  92% { transform: scaleX(.31) skewX(.6deg); }
+  100% { transform: scaleX(.3) skewX(0); } }
+@keyframes openR {
+  0% { transform: none; }
+  12% { transform: scaleX(.97) skewX(1.5deg); }
+  40% { transform: scaleX(.66) skewX(4deg); }
+  68% { transform: scaleX(.38) skewX(-2.5deg); }
+  82% { transform: scaleX(.29) skewX(1.2deg); }
+  92% { transform: scaleX(.31) skewX(-.6deg); }
+  100% { transform: scaleX(.3) skewX(0); } }
+@keyframes idleL { from { transform: scaleX(.3) skewX(0); } to { transform: scaleX(.305) skewX(.8deg); } }
+@keyframes idleR { from { transform: scaleX(.3) skewX(0); } to { transform: scaleX(.305) skewX(-.8deg); } }
+@keyframes sheen { 0% { opacity: 0; background-position: 100% 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; background-position: 0 0; } }
+.cur.open .drape.l { animation: openL 3.8s cubic-bezier(.5,0,.25,1) forwards, idleL 5s ease-in-out 3.8s infinite alternate; }
+.cur.open .drape.r { animation: openR 3.8s cubic-bezier(.5,0,.25,1) forwards, idleR 5.5s ease-in-out 3.8s infinite alternate; }
+.cur.open .drape::before { animation: sheen 3s ease-in-out .2s forwards; }
+.drape.r { background-position: 30% 0; }
+/* կենտրոնական ճեղքից լույս է ներս ընկնում */
+.beam { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; z-index: 4; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,230,200,0), rgba(255,226,196,.85) 40%, rgba(255,226,196,.95) 85%, rgba(255,226,196,.3));
+  box-shadow: 0 0 30px 8px rgba(255,200,170,.35); transition: opacity .7s ease, transform 1.2s ease; }
+.cur.curt .beam { opacity: 1; }
+.cur.open .beam { opacity: 0; transform: scaleX(18); transition: opacity 1.6s ease .2s, transform 2s ease; }
+.cur.open .drape { filter: brightness(1.15) saturate(1.15); }
+
+/* --- փայլերի շերտը --- */
+.glit { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; cursor: pointer; }
+.gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 7; pointer-events: none; mix-blend-mode: screen; }
+.cur.curt .gl { opacity: .6; }
+.g-tx { position: absolute; inset: 0; z-index: 8; pointer-events: none; color: #fff; text-align: center; transition: opacity .6s ease; }
+.g-top { position: absolute; left: 0; right: 0; top: calc(9% + env(safe-area-inset-top, 0px)); font: 500 13px var(--sans); letter-spacing: .08em; padding: 0 20px;
+  text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+.g-bot { position: absolute; left: 0; right: 0; bottom: calc(10% + env(safe-area-inset-bottom, 0px)); padding: 0 20px; text-shadow: 0 2px 14px rgba(0,0,0,.85); }
+.g-bot b { display: block; font-family: var(--script); font-weight: 400; font-size: clamp(38px, 11vw, 58px); line-height: 1.2; padding-bottom: .1em; animation: curhint 2.2s ease-in-out infinite; }
+.g-bot span { display: block; font: 300 13px var(--sans); letter-spacing: .06em; margin-top: 4px; opacity: .9; }
+@keyframes curhint { 50% { opacity: .7; } }
+.cur.blow .g-tx { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .drape, .cur.open .drape.l, .cur.open .drape.r { animation-duration: .01s !important; animation-iteration-count: 1 !important; } .g-bot b, .st-go i { animation: none; } }
+html.preview .cur { cursor: default; }
+
+/* ================= ՀԻՄՆԱԿԱՆ ԷՋ՝ մուգ կարմիր և ոսկի ================= */
+body { background: #1c0306; }
+.col { background: linear-gradient(180deg, #3b070c, #2c0509 50%, #3b070c); color: var(--ink); box-shadow: 0 0 50px rgba(0,0,0,.5); }
+img { filter: none; }
+.h2, .date, .ev .tm { color: var(--gold); }
+.play { background: #5a0a12; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+.play i { border-left-color: var(--gold); }
+.play.on i { background: linear-gradient(90deg, var(--gold) 0 5px, transparent 5px 11px, var(--gold) 11px 16px); }
+.pill { border-color: var(--gold); color: var(--gold); }
+.pill.fill { background: var(--gold); color: #3b070c; }
+.radio input { accent-color: #e8c98b; }
+.fl input, .fl select { border-bottom-color: rgba(241,220,174,.5); color: var(--ink); }
+.fl select option { color: #111; }
+.fl input:focus, .fl select:focus { border-color: var(--gold); }
+.ft, .ft .share { color: var(--soft); }
+.soc a { color: var(--gold); }
+.ph { position: relative; }
+.ph::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 60px rgba(30,2,5,.55); pointer-events: none; }
