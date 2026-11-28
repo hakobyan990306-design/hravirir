@@ -182,6 +182,7 @@ window.INVITE = {
   // 28.11՝ տեքստում ավելացավ ատամհատիկը, երգ (Aram MP3 — Փոքրիկ) և հարցաթերթիկ (տիրոջ խնդրանքով)
   text: { hy: "Մեր փոքրիկ հրաշքը դարձավ մեկ տարեկան։ Սիրով հրավիրում ենք Ձեզ՝ միասին տոնելու Դավիթի կյանքի առաջին գեղեցիկ տարեդարձը և ատամհատիկը՝ լի ժպիտներով, ջերմությամբ և անմոռանալի պահերով։" },
   music: "song.mp3",
+  musicStart: 32.4,   // կրկներգից՝ «Իմ բարի պուճուր, իմ օդ ու ջուր…» (տիրոջ ֆայլը, 28.11)
   rsvp: { deadline: "2026-12-06", key: "davit" },
   venue: { place: "Ֆելիչի", kind: "ԲԱՆԿԵՏԱՅԻՆ ՍՐԱՀ", address: "Երևան, Բագրևանդի փ. 110",
     map: "https://yandex.ru/navi/org/felichi/217656861365?si=tqy1fhxrx331mah0tfrg33132w" }
@@ -289,7 +290,7 @@ window.INVITE = {
     if (!C.rsvp) return "";
     var pills = function (name, opts) { return '<div class="pills">' + opts.map(function (o, i) {
       return '<label><input type="radio" name="' + name + '" value="' + o[0] + '"' + (i ? "" : " checked") + "><span>" + o[1] + "</span></label>"; }).join("") + "</div>"; };
-    return '<section class="rsvp"><div class="wrap"><h2 class="h2 rv">Հարցաթերթիկ</h2><p class="p rv">Խնդրում ենք հաստատել Ձեր մասնակցությունը մինչև ' + esc(K.deadline()) + "</p>" +
+    return '<section class="rsvp"><div class="wrap"><h2 class="h2 rv">Հարցաթերթիկ</h2>' +   // վերջնաժամկետի տողը՝ հանված (տիրոջ խնդրանքով)
       '<form class="rs rv" id="rf">' + pills("attend", [["yes", "Այո, կգամ"], ["no", "Ցավոք, չեմ կարող"]]) +
       '<div class="fl"><label for="rn">Անուն, ազգանուն</label><input id="rn" name="name" required autocomplete="name"></div>' +
       '<div class="fl"><label for="rg">Հյուրերի քանակ</label><select id="rg" name="guests">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return "<option>" + i + "</option>"; }).join("") + "</select></div>" +
@@ -316,7 +317,12 @@ window.INVITE = {
   }
   function open() {
     var e = document.getElementById("env"); if (e.classList.contains("go")) return;
-    K.music.play(); e.classList.add("go"); document.body.insertAdjacentHTML("beforeend", balloons());
+    K.music.play();
+    // երգը սկսվում է կրկներգից (C.musicStart), կրկնվելիս էլ՝ նույն տեղից
+    var au = K.music.audio, st = C.musicStart || 0;
+    if (au && st) { var seek = function () { if (au.currentTime < st - .3) au.currentTime = st; };
+      ["loadedmetadata", "playing", "timeupdate"].forEach(function (ev) { au.addEventListener(ev, seek); }); seek(); }
+    e.classList.add("go"); document.body.insertAdjacentHTML("beforeend", balloons());
     setTimeout(function () { e.classList.add("out"); document.body.classList.remove("locked"); opened = true; K.reveal();
       document.getElementById("app").insertAdjacentHTML("beforeend", K.chrome()); K.bindChrome(render); }, 1300);
     setTimeout(function () { e.remove(); }, 2300);
