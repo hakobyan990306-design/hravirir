@@ -119,8 +119,15 @@ section { position: relative; padding: 70px 24px; text-align: center; }
 .ticket .b .w { font: 600 12px var(--sans); letter-spacing: .24em; color: var(--caramel); }
 .ticket .b .t { font: 700 34px/1.1 var(--latin); color: var(--navy); margin-top: 6px; }
 .cal { max-width: 340px; margin: 34px auto 0; }
-.cal-h { font: 400 34px/1.3 var(--script); color: var(--navy); margin-bottom: 8px; }
-.k-cal-wd, .cal .k-cal-wd { color: var(--caramel); }
+.cal-h { font: 400 34px/1.3 var(--script); color: var(--navy); margin-bottom: 10px; }
+/* օրացույց՝ 7 սյունակով, տոնի օրը՝ ոսկե շրջանակով */
+.cal { background: #fff; border-radius: 22px; padding: 18px 14px 20px; box-shadow: 0 10px 26px rgba(54,90,128,.12); }
+.cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 0; font: 400 15px var(--sans); color: var(--ink); }
+.cal-g .cw { font: 600 11px var(--sans); letter-spacing: .04em; color: var(--caramel); padding-bottom: 6px; }
+.cal-g .cd { position: relative; height: 36px; display: flex; align-items: center; justify-content: center; }
+.cal-g .cd span { position: relative; z-index: 1; }
+.cal-g .cd.on::before { content: ""; position: absolute; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(160deg, var(--gold-l), var(--gold)); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold-l); }
+.cal-g .cd.on span { color: #fff; font-weight: 600; }
 .cdn { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
 .cdn div { width: 72px; padding: 12px 0; border-radius: 16px; background: #fff; box-shadow: 0 8px 18px rgba(54,90,128,.12); }
 .cdn div:nth-child(2) { background: var(--beige); } .cdn div:nth-child(3) { background: var(--sky); } .cdn div:nth-child(4) { background: var(--gold-l); }
@@ -131,14 +138,19 @@ section { position: relative; padding: 70px 24px; text-align: center; }
 .venue .wheel { width: 150px; margin: 6px auto 4px; animation: turn 26s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
 .venue .tm { font: 700 40px/1 var(--latin); color: var(--navy); margin-top: 10px; }
-.venue .pl { font: 400 34px/1.3 var(--script); color: var(--caramel); margin-top: 8px; }
+.venue .pl { font: 400 54px/1.2 var(--script); color: var(--caramel); margin-top: 10px; padding-bottom: .1em; }
+.venue .pk { font: 600 12px var(--sans); letter-spacing: .3em; padding-left: .3em; color: var(--sky-d); margin-bottom: 8px; }
 .venue .ad { font-size: 15px; color: var(--soft); }
 
 .fin { background: var(--beige); padding-bottom: 50px; }
 .fin .horses { display: flex; justify-content: center; align-items: flex-end; gap: 4px; margin-bottom: 14px; }
 .fin .horses .h { width: 84px; } .fin .horses .h.c { width: 104px; } .fin .horses .h.r svg { transform: scaleX(-1); }
 .fin .nm { font: 400 clamp(54px, 15vw, 70px)/1.15 var(--script); color: var(--navy); padding: .05em 0 .1em; }
-.made { background: var(--beige); }
+.made { background: var(--beige); text-align: center; padding: 6px 16px calc(84px + env(safe-area-inset-bottom, 0px)); }
+.made a { display: inline-flex; justify-content: center; }
+body { background: var(--beige); }   /* լայն էկրանին՝ եզրերը նույն գույնի */
+.k-share { background: var(--beige) !important; padding-top: 4px; }
+.k-share button { border-color: var(--caramel) !important; color: var(--navy) !important; }
 @media (prefers-reduced-motion: reduce) { .bob, .venue .wheel, .env .hint { animation: none; } }
 </style>
 </head>
@@ -152,7 +164,7 @@ window.INVITE = {
   names: { hy: ["Դավիթ"] },
   date: "2026-12-11T18:00",
   text: { hy: "Մեր փոքրիկ հրաշքը դարձավ մեկ տարեկան։ Սիրով հրավիրում ենք Ձեզ՝ միասին տոնելու Դավիթի կյանքի առաջին գեղեցիկ տարեդարձը՝ լի ժպիտներով, ջերմությամբ և անմոռանալի պահերով։" },
-  venue: { place: "«Ֆելիչի» բանկետային սրահ", address: "Երևան, Բագրևանդի փ. 110",
+  venue: { place: "Ֆելիչի", kind: "ԲԱՆԿԵՏԱՅԻՆ ՍՐԱՀ", address: "Երևան, Բագրևանդի փ. 110",
     map: "https://yandex.ru/navi/org/felichi/217656861365?si=tqy1fhxrx331mah0tfrg33132w" }
 };
 </script>
@@ -251,7 +263,7 @@ window.INVITE = {
   function venue() {
     var v = C.venue;
     return '<section class="venue"><i class="scal beige" style="top:0;transform:scaleY(-1);"></i><div class="wrap"><div class="caps rv">Որտե՞ղ</div><div class="rv">' + wheel() + '</div><div class="tm rv">' + pad(d.getHours()) + ":" + pad(d.getMinutes()) + '</div>' +
-      '<div class="pl rv">' + esc(v.place) + '</div><div class="ad rv">' + esc(v.address) + '</div><a class="btn rv" href="' + esc(v.map) + '" target="_blank" rel="noopener">' + PIN + "ՔԱՐՏԵԶ</a></div></section>";
+      '<div class="pl rv">' + esc(v.place) + '</div><div class="pk rv">' + esc(v.kind) + '</div><div class="ad rv">' + esc(v.address) + '</div><a class="btn rv" href="' + esc(v.map) + '" target="_blank" rel="noopener">' + PIN + "ՔԱՐՏԵԶ</a></div></section>";
   }
   function fin() {
     return '<section class="fin"><div class="wrap"><div class="horses rv"><div class="h bob d2">' + H2() + '</div><div class="h c bob">' + H1() + '</div><div class="h r bob d3">' + H3() + "</div></div>" +
