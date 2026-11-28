@@ -13,7 +13,7 @@
 <meta property="og:title" content="Դավիթ · 1 տարեկան">
 <meta property="og:site_name" content="HRAVIRIR.AM">
 <meta property="og:description" content="Ծննդյան հրավեր · 11 դեկտեմբերի 2026, 18:00">
-<meta property="og:image" content="https://hravirir.pages.dev/davit/og1.jpg">
+<meta property="og:image" content="https://hravirir.pages.dev/davit/og2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;600&display=swap">
 <link rel="preload" href="/fonts/ArmAllegroU.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hero.webp" as="image">
 <link rel="stylesheet" href="/invites/core/core.css">
 <style>
 /* Դավիթ — 1 տարեկան, «Կարուսել» անհատական դիզայն հաճախորդի օրինակներով (երկնագույն, բեժ, կարամել, ոսկի, կարուսելի ձիուկներ) */
@@ -94,6 +95,11 @@ section { position: relative; padding: 70px 24px; text-align: center; }
   box-shadow: 0 0 0 8px var(--cream), 0 0 0 9px var(--gold-l), 0 14px 30px rgba(54,90,128,.18); }
 .hero .one b { font: 700 92px/1 var(--latin); background: linear-gradient(160deg, var(--gold-l), var(--gold) 55%, var(--caramel)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .one small { position: absolute; bottom: 24px; font: 600 10px var(--sans); letter-spacing: .3em; padding-left: .3em; color: var(--caramel); }
+.hero .port { position: relative; width: min(84vw, 360px); margin: 24px auto 40px; }
+.hero .port img { display: block; width: 100%; aspect-ratio: 880 / 1176; object-fit: cover; border-radius: 180px 180px 22px 22px; border: 3px solid var(--gold); padding: 6px; background: var(--cream);
+  box-shadow: 0 0 0 1px var(--gold-l), 0 18px 40px rgba(54,90,128,.22); }
+.hero .port .one { position: absolute; left: 50%; bottom: -34px; width: 92px; height: 92px; margin: 0 0 0 -46px; }
+.hero .port .one b { font-size: 54px; } .hero .port .one small { bottom: 13px; font-size: 8px; }
 .hero .row { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 18px; }
 .hero .row .one { flex: 0 0 auto; width: 128px; height: 128px; margin: 0 6px; }
 .hero .row .one b { font-size: 78px; } .hero .row .one small { bottom: 18px; }
@@ -227,7 +233,8 @@ window.INVITE = {
   function hero() {
     return '<section class="hero tent"><div class="wrap">' +
       '<div class="caps rv">Սիրով հրավիրում ենք</div><div class="nm rv">Դավիթի</div><div class="sub rv">առաջին տարեդարձին</div>' +
-      '<div class="row rv"><div class="side bob d2">' + H2() + '</div><div class="one"><b>1</b><small>ՏԱՐԵԿԱՆ</small></div><div class="side bob d3">' + H3() + '</div></div>' +
+      // գլխավոր նկարը՝ Դավիթը կարուսելի ձիու վրա (ElevenLabs Image, ծնողների լուսանկարով և օրինակով, 28.11)
+      '<div class="port rv"><img src="hero.webp" alt="Դավիթ"><div class="one"><b>1</b><small>ՏԱՐԵԿԱՆ</small></div></div>' +
       '<div class="star rv">✧</div></div><i class="scal bt"></i></section>';
   }
   function msg() {
