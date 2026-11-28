@@ -76,8 +76,9 @@ section { position: relative; padding: 70px 24px; text-align: center; }
 .car .poles .h.l { left: 2%; width: 28%; opacity: .92; } .car .poles .h.c { left: 33%; z-index: 2; } .car .poles .h.r { right: 2%; width: 28%; opacity: .92; }
 .car .poles .h.r svg { transform: scaleX(-1); }
 .car .base { height: 26px; margin: -6px 4% 0; border-radius: 50%; background: linear-gradient(var(--gold-l), var(--gold)); box-shadow: 0 10px 24px rgba(185,133,79,.35), inset 0 -6px 0 rgba(0,0,0,.08); }
-.env .hint { font: 600 12px var(--sans); letter-spacing: .3em; padding-left: .3em; color: var(--sky-d); animation: hint 2s ease-in-out infinite; }
-@keyframes hint { 50% { opacity: .35; } }
+/* «ՍԵՂՄԵՔ ԿԱՐՈՒՍԵԼԻՆ»՝ մուգ և լավ տեսանելի (տիրոջ խնդրանքով, 28.11) */
+.env .hint { font: 700 14px var(--sans); letter-spacing: .26em; padding: 9px 18px 9px calc(18px + .26em); color: #1f3d5e; background: rgba(255,255,255,.72); border: 1px solid rgba(54,90,128,.35); border-radius: 999px; box-shadow: 0 4px 14px rgba(54,90,128,.18); animation: hint 2s ease-in-out infinite; }
+@keyframes hint { 50% { opacity: .7; } }
 .env.go .car { animation: whirl 1.6s cubic-bezier(.5,0,.3,1) forwards; }
 @keyframes whirl { 30% { transform: scale(1.04) rotate(-2deg); } 100% { transform: scale(1.5); opacity: 0; } }
 .env.go .top, .env.go .hint { opacity: 0; transition: opacity .5s; }
