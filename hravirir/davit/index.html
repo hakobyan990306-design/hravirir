@@ -143,6 +143,21 @@ section { position: relative; padding: 70px 24px; text-align: center; }
 .venue .ad { margin-top: 4px; }
 .venue .ad { font-size: 15px; color: var(--soft); }
 
+.venue .hall { max-width: 380px; margin: 22px auto 0; border-radius: 24px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 14px 30px rgba(54,90,128,.18); }
+.venue .hall img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* հարցաթերթիկ */
+.rsvp { background: var(--sky-l); }
+.rs { max-width: 380px; margin: 22px auto 0; background: #fff; border-radius: 24px; padding: 24px 20px 26px; box-shadow: 0 12px 28px rgba(54,90,128,.12); text-align: left; }
+.pills { display: flex; gap: 8px; margin-bottom: 18px; }
+.pills label { flex: 1; } .pills input { position: absolute; opacity: 0; pointer-events: none; }
+.pills span { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--sky); font: 600 13px var(--sans); color: var(--navy); text-align: center; cursor: pointer; }
+.pills input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.fl { margin-top: 14px; }
+.fl label { display: block; font: 600 11px var(--sans); letter-spacing: .12em; color: var(--caramel); text-transform: uppercase; margin-bottom: 4px; }
+.fl input, .fl select { width: 100%; border: 0; border-bottom: 1.5px solid var(--sky); background: transparent; color: var(--ink); font: 400 17px var(--sans); padding: 8px 2px; border-radius: 0; outline: none; }
+.fl input:focus, .fl select:focus { border-color: var(--navy); }
+.rs .btn { width: 100%; margin-top: 24px; border: 0; cursor: pointer; }
+.thanks { text-align: center; } .thanks-t { font: 400 40px/1.4 var(--script); color: var(--navy); }
 .fin { background: var(--beige); padding-bottom: 50px; }
 .fin .horses { display: flex; justify-content: center; align-items: flex-end; gap: 4px; margin-bottom: 14px; }
 .fin .horses .h { width: 84px; } .fin .horses .h.c { width: 104px; } .fin .horses .h.r svg { transform: scaleX(-1); }
@@ -164,7 +179,10 @@ window.INVITE = {
   langs: ["hy"],
   names: { hy: ["Դավիթ"] },
   date: "2026-12-11T18:00",
-  text: { hy: "Մեր փոքրիկ հրաշքը դարձավ մեկ տարեկան։ Սիրով հրավիրում ենք Ձեզ՝ միասին տոնելու Դավիթի կյանքի առաջին գեղեցիկ տարեդարձը՝ լի ժպիտներով, ջերմությամբ և անմոռանալի պահերով։" },
+  // 28.11՝ տեքստում ավելացավ ատամհատիկը, երգ (Aram MP3 — Փոքրիկ) և հարցաթերթիկ (տիրոջ խնդրանքով)
+  text: { hy: "Մեր փոքրիկ հրաշքը դարձավ մեկ տարեկան։ Սիրով հրավիրում ենք Ձեզ՝ միասին տոնելու Դավիթի կյանքի առաջին գեղեցիկ տարեդարձը և ատամհատիկը՝ լի ժպիտներով, ջերմությամբ և անմոռանալի պահերով։" },
+  music: "song.mp3",
+  rsvp: { deadline: "2026-12-06", key: "davit" },
   venue: { place: "Ֆելիչի", kind: "ԲԱՆԿԵՏԱՅԻՆ ՍՐԱՀ", address: "Երևան, Բագրևանդի փ. 110",
     map: "https://yandex.ru/navi/org/felichi/217656861365?si=tqy1fhxrx331mah0tfrg33132w" }
 };
@@ -245,7 +263,7 @@ window.INVITE = {
   }
   function hero() {
     return '<section class="hero tent"><div class="wrap">' +
-      '<div class="caps rv">Սիրով հրավիրում ենք</div><div class="nm rv">Դավիթի</div><div class="sub rv">առաջին տարեդարձին</div>' +
+      '<div class="caps rv">Սիրով հրավիրում ենք</div><div class="nm rv">Դավիթի</div><div class="sub rv">առաջին տարեդարձին<br>և ատամհատիկին</div>' +
       // գլխավոր նկարը՝ Դավիթը կարուսելի ձիու վրա (ElevenLabs Image, ծնողների լուսանկարով և օրինակով, 28.11)
       '<div class="port rv"><img src="hero.webp" alt="Դավիթ"><div class="one"><b>1</b><small>ՏԱՐԵԿԱՆ</small></div></div>' +
       '<div class="star rv">✧</div></div><i class="scal bt"></i></section>';
@@ -264,7 +282,19 @@ window.INVITE = {
   function venue() {
     var v = C.venue;
     return '<section class="venue"><i class="scal beige" style="top:0;transform:scaleY(-1);"></i><div class="wrap"><div class="caps rv">Որտե՞ղ</div><div class="rv">' + wheel() + '</div><div class="tm rv">' + pad(d.getHours()) + ":" + pad(d.getMinutes()) + '</div>' +
-      '<div class="pl rv">' + esc(v.place) + '</div><div class="pk rv">' + esc(v.kind) + '</div><div class="ad rv">' + esc(v.address) + '</div><a class="btn rv" href="' + esc(v.map) + '" target="_blank" rel="noopener">' + PIN + "ՔԱՐՏԵԶ</a></div></section>";
+      '<div class="pl rv">' + esc(v.place) + '</div><div class="pk rv">' + esc(v.kind) + '</div><div class="ad rv">' + esc(v.address) + '</div><div class="hall rv"><img src="hall.jpg" alt="Ֆելիչի" loading="lazy"></div><a class="btn rv" href="' + esc(v.map) + '" target="_blank" rel="noopener">' + PIN + "ՔԱՐՏԵԶ</a></div></section>";
+  }
+  // հարցաթերթիկ՝ գալի՞ս եք, անուն, հյուրերի թիվ, նշում
+  function rsvp() {
+    if (!C.rsvp) return "";
+    var pills = function (name, opts) { return '<div class="pills">' + opts.map(function (o, i) {
+      return '<label><input type="radio" name="' + name + '" value="' + o[0] + '"' + (i ? "" : " checked") + "><span>" + o[1] + "</span></label>"; }).join("") + "</div>"; };
+    return '<section class="rsvp"><div class="wrap"><h2 class="h2 rv">Հարցաթերթիկ</h2><p class="p rv">Խնդրում ենք հաստատել Ձեր մասնակցությունը մինչև ' + esc(K.deadline()) + "</p>" +
+      '<form class="rs rv" id="rf">' + pills("attend", [["yes", "Այո, կգամ"], ["no", "Ցավոք, չեմ կարող"]]) +
+      '<div class="fl"><label for="rn">Անուն, ազգանուն</label><input id="rn" name="name" required autocomplete="name"></div>' +
+      '<div class="fl"><label for="rg">Հյուրերի քանակ</label><select id="rg" name="guests">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return "<option>" + i + "</option>"; }).join("") + "</select></div>" +
+      '<div class="fl"><label for="rm">Նշում (ըստ ցանկության)</label><input id="rm" name="note"></div>' +
+      '<button class="btn" type="submit">ՈՒՂԱՐԿԵԼ</button></form></div></section>';
   }
   function fin() {
     return '<section class="fin"><div class="wrap"><div class="horses rv"><div class="h bob d2">' + H2() + '</div><div class="h c bob">' + H1() + '</div><div class="h r bob d3">' + H3() + "</div></div>" +
@@ -280,13 +310,13 @@ window.INVITE = {
   var opened = false;
   function render() {
     document.documentElement.lang = "hy";
-    document.getElementById("app").innerHTML = (opened ? "" : env()) + "<main>" + hero() + msg() + when() + venue() + fin() + "</main>" + (opened ? K.chrome() : "");
+    document.getElementById("app").innerHTML = (opened ? "" : env()) + "<main>" + hero() + msg() + when() + venue() + rsvp() + fin() + "</main>" + (opened ? K.chrome() : "");
     if (!opened) document.getElementById("env").onclick = open; else K.reveal();
-    K.countdown(true); K.bindChrome(render);
+    K.countdown(true); K.rsvp(document.getElementById("rf")); K.bindChrome(render);
   }
   function open() {
     var e = document.getElementById("env"); if (e.classList.contains("go")) return;
-    e.classList.add("go"); document.body.insertAdjacentHTML("beforeend", balloons());
+    K.music.play(); e.classList.add("go"); document.body.insertAdjacentHTML("beforeend", balloons());
     setTimeout(function () { e.classList.add("out"); document.body.classList.remove("locked"); opened = true; K.reveal();
       document.getElementById("app").insertAdjacentHTML("beforeend", K.chrome()); K.bindChrome(render); }, 1300);
     setTimeout(function () { e.remove(); }, 2300);
