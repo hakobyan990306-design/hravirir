@@ -41,7 +41,7 @@ img { display: block; }
 /* վերևի/ներքևի դատարկ շերտերը՝ նույն նկարի մշուշոտ տարբերակով, վրան՝ ամբողջ նկարը լայնությամբ, առանց մեծացնելու */
 .gbg::before, .gbg::after { content: ""; position: absolute; inset: 0; }
 .gbg::before { inset: -30px; background: url("p2.jpg") center / cover no-repeat; filter: blur(18px); }
-.gbg::after { background: url("p2.jpg") center center / 100% auto no-repeat; }
+.gbg::after { background: url("p2.jpg") center center / 128% auto no-repeat; }   /* մի քիչ մեծացված (տիրոջ խնդրանքով) */
 .col > section, .col > footer { z-index: 1; }
 /* երգ կա՝ երաժշտության կոճակը (core-ի) թողնում ենք տեսանելի */
 /* «Tilda zero block»-ի պես՝ ամեն ինչ բացարձակ դիրքով, 375-ի հաշվարկով */
@@ -114,11 +114,11 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 
 .s-loc .frame { left: calc(var(--u) * 53); top: calc(var(--u) * 110); width: calc(var(--u) * 270); height: calc(var(--u) * 402); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
 .s-loc .frame .trk img { height: calc(var(--u) * 402); }
-.s-loc .t-loc { left: 0; right: 0; top: calc(var(--u) * 470); text-align: center; color: #5a5155; font-size: calc(var(--u) * 66); z-index: 3; opacity: .9; }
-.s-loc .pl { left: calc(var(--u) * 61); top: calc(var(--u) * 588); width: calc(var(--u) * 253); text-align: center; font: 300 calc(var(--u) * 17) / 1.55 var(--serif); }
-.s-loc .btn { left: calc(var(--u) * 103); top: calc(var(--u) * 679); width: calc(var(--u) * 169); height: calc(var(--u) * 41); display: flex; align-items: center; justify-content: center;
+.s-loc .t-loc { left: 0; right: 0; top: calc(var(--u) * 522);   /* նկարի տակ, ոչ վրան */ text-align: center; color: #5a5155; font-size: calc(var(--u) * 66); z-index: 3; opacity: .9; }
+.s-loc .pl { left: calc(var(--u) * 61); top: calc(var(--u) * 612); width: calc(var(--u) * 253); text-align: center; font: 300 calc(var(--u) * 17) / 1.55 var(--serif); }
+.s-loc .btn { left: calc(var(--u) * 103); top: calc(var(--u) * 700); width: calc(var(--u) * 169); height: calc(var(--u) * 41); display: flex; align-items: center; justify-content: center;
   background: #fff; border: 1px solid #000; outline: 1px solid #fff; outline-offset: calc(var(--u) * 2); font: 400 calc(var(--u) * 15) var(--serif); letter-spacing: .14em; text-decoration: none; color: #000; }
-.s-loc .ad { left: calc(var(--u) * 49); top: calc(var(--u) * 769); width: calc(var(--u) * 278); text-align: center; font: 300 calc(var(--u) * 15) / 1.65 var(--serif); }
+.s-loc .ad { left: calc(var(--u) * 49); top: calc(var(--u) * 784); width: calc(var(--u) * 278); text-align: center; font: 300 calc(var(--u) * 15) / 1.65 var(--serif); }
 .s-loc .torn.b { top: calc(var(--u) * 936); }
 
 /* ================= 5. ՕՐՎԱ ԾՐԱԳԻՐ ================= */
