@@ -54,13 +54,13 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .op .ln { height: 1px; background: rgba(255,255,255,.9); }
 .op .l1 { left: calc(var(--u) * 205); right: 0; top: calc(var(--u) * 137); }
 .op .l2 { left: 0; width: calc(var(--u) * 150); top: calc(var(--u) * 158); }
-/* մոնոգրամն ու անունները՝ նրբագիծ (ոչ գեղագիր), որ կարդացվեն, ինչպես օրինակում (N A, NAREK AFELIYA) */
-.op .mn1, .op .mn2 { font: 200 calc(var(--u) * 80) / 1 var(--serif); }
-.op .mn1 { left: calc(var(--u) * 146); top: calc(var(--u) * 62); }
-.op .mn2 { left: calc(var(--u) * 172); top: calc(var(--u) * 132); }
-.op .na, .op .nb { width: calc(var(--u) * 231); text-align: center; font: 300 calc(var(--u) * 26) / 1 var(--serif); letter-spacing: .08em; }
-.op .na { left: calc(var(--u) * 158); top: calc(var(--u) * 104); }
-.op .nb { left: calc(var(--u) * -28); top: calc(var(--u) * 168); }
+/* մոնոգրամն ու անունները՝ Wien (տիրոջ խնդրանքով), անունները՝ մոնոգրամից հեռու, որ իրար վրա չընկնեն */
+.op .mn1, .op .mn2 { font-size: calc(var(--u) * 104); -webkit-text-stroke-width: 1.3px; }
+.op .mn1 { left: calc(var(--u) * 126); top: calc(var(--u) * 34); }
+.op .mn2 { left: calc(var(--u) * 150); top: calc(var(--u) * 112); }
+.op .na, .op .nb { width: calc(var(--u) * 150); text-align: center; font-size: calc(var(--u) * 44); -webkit-text-stroke-width: 1px; }
+.op .na { left: calc(var(--u) * 222); top: calc(var(--u) * 82); }
+.op .nb { left: calc(var(--u) * 0); top: calc(var(--u) * 168); }
 .op .hint { left: calc(var(--u) * 50); width: calc(var(--u) * 275); top: calc(var(--u) * 563); text-align: center; font: 400 calc(var(--u) * 18) / 1.55 var(--serif); text-shadow: 0 1px 8px rgba(0,0,0,.5); animation: hint 2.2s ease-in-out infinite; }
 .op .torn { top: auto; bottom: calc(var(--u) * -14); background: #d9cbb7; }
 @keyframes hint { 50% { opacity: .55; } }
@@ -293,8 +293,8 @@ window.INVITE = {
   // 1. բացման էկրան
   if (!K.PREVIEW) {
     var op = document.createElement("div"); op.className = "op"; op.setAttribute("role", "button"); op.tabIndex = 0;
-    op.innerHTML = '<div class="in"><div class="bg"></div><i class="ln l1"></i><i class="ln l2"></i><b class="mn1">Ա</b><b class="mn2">Ա</b>' +
-      '<span class="na">ԱՐՄԱՆ</span><span class="nb">ԱՆԻ</span><div class="hint">Սեղմեք էկրանին,<br>որպեսզի բացեք հրավերը</div><div class="torn"></div></div>';
+    op.innerHTML = '<div class="in"><div class="bg"></div><i class="ln l1"></i><i class="ln l2"></i><b class="mn1 sc">Ա</b><b class="mn2 sc">Ա</b>' +
+      '<span class="na sc">Արման</span><span class="nb sc">Անի</span><div class="hint">Սեղմեք էկրանին,<br>որպեսզի բացեք հրավերը</div><div class="torn"></div></div>';
     document.body.appendChild(op); document.documentElement.classList.add("op-lock");
     var go = function () { if (op.classList.contains("bye")) return; try { if (C.music) K.music.play(); } catch (e) {} op.classList.add("bye"); document.documentElement.classList.remove("op-lock"); window.scrollTo(0, 0); setTimeout(function () { op.remove(); }, 1100); };
     op.addEventListener("click", go);
