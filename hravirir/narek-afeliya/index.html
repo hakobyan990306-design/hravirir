@@ -37,7 +37,11 @@ img { display: block; }
 .col { position: relative; width: min(100vw, 430px); margin: 0 auto; background: #f9f8f8; overflow: hidden; }
 /* ամբողջ հրավերի միակ ֆոնը՝ հաճախորդի նկարը (p2), առանց մեծացման՝ էկրանին ամրացված, խամրած (տիրոջ խնդրանքով, 06.12) */
 .gbg { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: min(100vw, 430px); height: 100vh; height: 100lvh; z-index: 0; pointer-events: none;
-  background: url("p2.jpg") center center / 100% auto no-repeat; opacity: .26; }   /* ամբողջ նկարը՝ լայնությամբ, առանց մեծացնելու */
+  opacity: .3; overflow: hidden; }
+/* վերևի/ներքևի դատարկ շերտերը՝ նույն նկարի մշուշոտ տարբերակով, վրան՝ ամբողջ նկարը լայնությամբ, առանց մեծացնելու */
+.gbg::before, .gbg::after { content: ""; position: absolute; inset: 0; }
+.gbg::before { inset: -30px; background: url("p2.jpg") center / cover no-repeat; filter: blur(18px); }
+.gbg::after { background: url("p2.jpg") center center / 100% auto no-repeat; }
 .col > section, .col > footer { z-index: 1; }
 /* երգ կա՝ երաժշտության կոճակը (core-ի) թողնում ենք տեսանելի */
 /* «Tilda zero block»-ի պես՝ ամեն ինչ բացարձակ դիրքով, 375-ի հաշվարկով */
@@ -49,7 +53,7 @@ img { display: block; }
 /* պատառոտված թղթի շերտ (մերը, SVG) */
 .torn { left: -12px; right: -12px; width: auto; height: calc(var(--u) * 40);   /* ամբողջ լայնությամբ */ z-index: 5; background: #efebe7;
   -webkit-mask: var(--tm) center / 100% 100% no-repeat; mask: var(--tm) center / 100% 100% no-repeat; filter: drop-shadow(0 -1px 1px rgba(0,0,0,.08)); }
-:root { --tm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 9l7 2 5-4 8 3 6-2 9 4 5-5 8 3 10-2 6 4 8-5 7 3 9-4 6 5 8-3 7 4 9-5 8 4 9-3 5 4 10-5 7 3 8-4 8 5 9-4 6 3 9-3 7 4 6-5 9 4 8-4 7 5 8-3 9 4 6-4 9 3 8-4 7 5 9-4 8 3 6-4 9 4 8-5 7 4V31l-7-3-8 4-7-3-9 4-6-4-9 3-7-4-8 5-9-3-6 3-9-4-8 4-7-3-8 4-9-5-6 4-9-3-7 4-8-4-6 3-9-4-8 5-7-3-9 3-8-4-6 4-9-3-8 4-7-5-9 4-6-3-8 4-9-4-7 3-8-4-6 4-9-3-5 4-10-4-7 3-8-5-6 4-9-3-8 4-5-3V9z'/%3E%3C/svg%3E"); }
+:root { --tm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V9L10 10L20 6L30 11L40 7L50 12L60 5L70 10L80 8L90 13L100 6L110 11L120 7L130 9L140 12L150 6L160 10L170 5L180 11L190 8L200 12L210 7L220 10L230 6L240 13L250 8L260 11L270 5L280 9L290 12L300 7L310 10L320 6L330 11L340 8L350 13L360 6L370 10L380 7L390 12L400 9V40Z'/%3E%3C/svg%3E"); }
 
 /* ================= 1. ԲԱՑՄԱՆ ԷԿՐԱՆ ================= */
 html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
@@ -260,7 +264,7 @@ window.INVITE = {
       // 4. վայրը
       '<section class="ab s-loc">' + car(["p1.jpg", "p5.jpg"], "frame") + '<div class="t-loc sc">Վայրը</div>' +
         '<div class="pl rv">Ռեստորան<br>«Narek Music Hall»</div><a class="btn" href="' + MAP + '" target="_blank" rel="noopener">ՔԱՐՏԵԶ</a>' +
-        '<div class="ad rv">Գեղարքունիքի մարզ,<br>գ. Գանձակի մոտ</div><div class="torn b"></div></section>' +
+        '<div class="ad rv">Գեղարքունիքի մարզ,<br>գ. Սարուխան</div><div class="torn b"></div></section>' +
       // 5. ծրագիր
       '<section class="ab s-plan"><div class="t-plan sc rv">Օրվա ծրագիր</div>' + tower + knife +
         EV.map(function (e, i) { var y = 162 + i * 190;   // քարտեզի կոճակի պատճառով՝ ավելի մեծ քայլ
