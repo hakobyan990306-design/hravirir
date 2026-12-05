@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f8">
+<title>Նարեկ և Աֆելիա · Հարսանյաց հրավեր</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Հարսանյաց հրավեր">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hravirir.pages.dev/narek-afeliya/">
+<meta property="og:title" content="Նարեկ և Աֆելիա">
+<meta property="og:site_name" content="HRAVIRIR.AM">
+<meta property="og:description" content="Հարսանյաց հրավեր">
+<meta property="og:image" content="https://hravirir.pages.dev/narek-afeliya/p2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&display=swap">
+<link rel="preload" href="/fonts/FMBF_Wien.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/invites/core/core.css">
+<style>
+/* Նարեկ & Աֆելիա — հաճախորդի ընտրած հրավերի (influ-it.ru/narek_afeliya) դասավորությամբ (դիրքերը՝ 375px լայնության վրա, համամասնորեն),
+   ամբողջությամբ հայերեն, գեղագիր վերնագրերը՝ FMBF Wien (հաստացված), առանձին նկարների փոխարեն՝ կարուսելներ.
+   ձևավորման տարրերը (թղթի եզրեր, գծանկարներ)՝ մերը, նույն ոճով; մետաքսի ֆոնը՝ Unsplash */
+@font-face { font-family: "Wien"; src: url("/fonts/FMBF_Wien.ttf") format("truetype"); font-display: swap; }
+:root { --u: calc(min(100vw, 430px) / 375); --ink: #1c1c1c; --mauve: #52464d; --script: "Wien", serif; --serif: "Noto Serif Armenian", Georgia, serif;
+  --k-bg: #f9f8f8; --k-ink: #1c1c1c; --k-accent: #52464d; --k-font: "Noto Serif Armenian", serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #e9e5e1; color: var(--ink); font-family: var(--serif); font-weight: 300; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+img { display: block; }
+.col { position: relative; width: min(100vw, 430px); margin: 0 auto; background: #f9f8f8; overflow: hidden; }
+.k-music { display: none !important; }
+/* «Tilda zero block»-ի պես՝ ամեն ինչ բացարձակ դիրքով, 375-ի հաշվարկով */
+.ab { position: relative; width: 100%; }
+.ab > * { position: absolute; }
+.px { /* helper */ }
+.sc { font-family: var(--script); font-weight: 400; -webkit-text-stroke: 1px currentColor; paint-order: stroke fill; line-height: 1.1; }
+.sr { font-family: var(--serif); }
+/* պատառոտված թղթի շերտ (մերը, SVG) */
+.torn { left: calc(var(--u) * -20); width: calc(var(--u) * 415); height: calc(var(--u) * 40); z-index: 5; background: #efebe7;
+  -webkit-mask: var(--tm) center / 100% 100% no-repeat; mask: var(--tm) center / 100% 100% no-repeat; filter: drop-shadow(0 -1px 1px rgba(0,0,0,.08)); }
+:root { --tm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 9l7 2 5-4 8 3 6-2 9 4 5-5 8 3 10-2 6 4 8-5 7 3 9-4 6 5 8-3 7 4 9-5 8 4 9-3 5 4 10-5 7 3 8-4 8 5 9-4 6 3 9-3 7 4 6-5 9 4 8-4 7 5 8-3 9 4 6-4 9 3 8-4 7 5 9-4 8 3 6-4 9 4 8-5 7 4V31l-7-3-8 4-7-3-9 4-6-4-9 3-7-4-8 5-9-3-6 3-9-4-8 4-7-3-8 4-9-5-6 4-9-3-7 4-8-4-6 3-9-4-8 5-7-3-9 3-8-4-6 4-9-3-8 4-7-5-9 4-6-3-8 4-9-4-7 3-8-4-6 4-9-3-5 4-10-4-7 3-8-5-6 4-9-3-8 4-5-3V9z'/%3E%3C/svg%3E"); }
+
+/* ================= 1. ԲԱՑՄԱՆ ԷԿՐԱՆ ================= */
+html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
+.op { position: fixed; inset: 0; z-index: 200; cursor: pointer; background: #333; transition: opacity 1s ease; -webkit-tap-highlight-color: transparent; }
+.op .in { position: relative; width: min(100vw, 430px); height: 100%; margin: 0 auto; overflow: hidden; }
+.op .bg { position: absolute; inset: 0; background: url("p3.jpg") center 30% / cover no-repeat; filter: grayscale(1) brightness(.92); }
+.op .in > * { position: absolute; color: #fff; }
+.op .ln { height: 1px; background: rgba(255,255,255,.9); }
+.op .l1 { left: calc(var(--u) * 205); right: 0; top: calc(var(--u) * 137); }
+.op .l2 { left: 0; width: calc(var(--u) * 150); top: calc(var(--u) * 158); }
+.op .mn1 { left: calc(var(--u) * 132); top: calc(var(--u) * 40); font-size: calc(var(--u) * 118); -webkit-text-stroke-width: 1.4px; }
+.op .mn2 { left: calc(var(--u) * 160); top: calc(var(--u) * 112); font-size: calc(var(--u) * 118); -webkit-text-stroke-width: 1.4px; }
+.op .na { left: calc(var(--u) * 158); width: calc(var(--u) * 231); top: calc(var(--u) * 82); text-align: center; font-size: calc(var(--u) * 46); -webkit-text-stroke-width: 1px; }
+.op .nb { left: calc(var(--u) * -28); width: calc(var(--u) * 231); top: calc(var(--u) * 163); text-align: center; font-size: calc(var(--u) * 46); -webkit-text-stroke-width: 1px; }
+.op .hint { left: calc(var(--u) * 50); width: calc(var(--u) * 275); top: calc(var(--u) * 563); text-align: center; font: 400 calc(var(--u) * 18) / 1.55 var(--serif); text-shadow: 0 1px 8px rgba(0,0,0,.5); animation: hint 2.2s ease-in-out infinite; }
+.op .torn { top: auto; bottom: calc(var(--u) * -14); background: #d9cbb7; }
+@keyframes hint { 50% { opacity: .55; } }
+.op.bye { opacity: 0; pointer-events: none; }
+
+/* ================= 2. ԳԼԽԱՎՈՐ ՆԿԱՐ ================= */
+.s-hero { height: calc(var(--u) * 668); }
+.s-hero .ph { left: calc(var(--u) * -36); top: calc(var(--u) * -5); width: calc(var(--u) * 449); height: calc(var(--u) * 673); object-fit: cover; }
+.s-hero .ttl { left: 0; right: 0; top: calc(var(--u) * 6); text-align: center; color: var(--ink); font-size: calc(var(--u) * 40); -webkit-text-stroke-width: .8px; }
+.s-hero .chev { left: calc(var(--u) * 176); top: calc(var(--u) * 535); width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.s-hero .torn { top: calc(var(--u) * 643); }
+
+/* ================= 3. ՀԱՐԳԵԼԻ ՀՅՈՒՐԵՐ + ՕՐԱՑՈՒՅՑ (խամրած նկար ֆոնում) ================= */
+.s-main { height: calc(var(--u) * 1450); }
+.s-main .fade { left: calc(var(--u) * -98); top: 0; width: calc(var(--u) * 573); height: 100%; object-fit: cover; object-position: center 30%; opacity: .22; }
+.s-main .t-hi { left: calc(var(--u) * 22); top: calc(var(--u) * 40); width: calc(var(--u) * 300); color: #3f3a3c; font-size: calc(var(--u) * 64); line-height: 1.05; }
+.s-main .tx1 { left: calc(var(--u) * 22); top: calc(var(--u) * 182); width: calc(var(--u) * 300); font: 300 calc(var(--u) * 17) / 1.55 var(--serif); color: #2b2628; }
+.s-main .dt { left: calc(var(--u) * 6); top: calc(var(--u) * 286); width: calc(var(--u) * 363); text-align: center; font: 300 calc(var(--u) * 25) / 1.3 var(--serif); color: #8c8386; letter-spacing: .01em; }
+.s-main .tx2 { left: calc(var(--u) * 22); top: calc(var(--u) * 334); width: calc(var(--u) * 316); font: 300 calc(var(--u) * 17) / 1.55 var(--serif); color: #2b2628; }
+.s-main .tx2 i { display: block; margin-top: calc(var(--u) * 10); font-style: italic; }
+.s-main .mono { left: calc(var(--u) * 150); top: calc(var(--u) * 520); width: calc(var(--u) * 80); height: calc(var(--u) * 110); color: #2b2628; }
+.s-main .mono b { position: absolute; font: 400 calc(var(--u) * 70) / 1 var(--script); -webkit-text-stroke: 1px currentColor; }
+.s-main .mono b:first-child { left: 0; top: 0; } .s-main .mono b:last-child { left: calc(var(--u) * 18); top: calc(var(--u) * 44); }
+/* փոքր նկարը՝ կարուսել */
+.s-main .smallcar { left: 0; top: calc(var(--u) * 700); width: calc(var(--u) * 196); height: calc(var(--u) * 260); }
+.s-main .smallcar .trk img { height: calc(var(--u) * 260); }
+.s-main .mo { left: calc(var(--u) * 61); top: calc(var(--u) * 1113); width: calc(var(--u) * 253); text-align: center; color: var(--mauve); font: 300 calc(var(--u) * 21) / 1.5 var(--serif); letter-spacing: 2px; }
+.s-main .cal { left: calc(var(--u) * 30); top: calc(var(--u) * 1168); width: calc(var(--u) * 315); display: grid; grid-template-columns: repeat(7, 1fr); row-gap: calc(var(--u) * 12);
+  text-align: center; color: var(--mauve); font: 300 calc(var(--u) * 16) / 1.3 var(--serif); }
+.s-main .cal .cw { font-size: calc(var(--u) * 12); }
+.s-main .cal .cd { position: relative; }
+.s-main .cal .cd.on::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 50); height: calc(var(--u) * 44); transform: translate(-50%, -55%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 44'%3E%3Cpath d='M25 41C11 31 3 23 3 13.5 3 7 8 2.5 14 2.5c5 0 9 3 11 7.5 2-4.5 6-7.5 11-7.5 6 0 11 4.5 11 11C47 23 39 31 25 41z' fill='none' stroke='%2352464d' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.s-main .torn.b { top: calc(var(--u) * 1418); }
+
+/* ================= 4. ՎԱՅՐԸ (մետաքսի ֆոն) ================= */
+.s-loc { height: calc(var(--u) * 960); background: url("silk.jpg") center / cover; }
+.s-loc::before { content: ""; position: absolute; inset: 0; background: rgba(249,246,242,.35); }
+.s-loc .frame { left: calc(var(--u) * 53); top: calc(var(--u) * 110); width: calc(var(--u) * 270); height: calc(var(--u) * 402); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.s-loc .frame .trk img { height: calc(var(--u) * 402); }
+.s-loc .t-loc { left: 0; right: 0; top: calc(var(--u) * 470); text-align: center; color: #5a5155; font-size: calc(var(--u) * 66); z-index: 3; opacity: .9; }
+.s-loc .pl { left: calc(var(--u) * 61); top: calc(var(--u) * 588); width: calc(var(--u) * 253); text-align: center; font: 300 calc(var(--u) * 17) / 1.55 var(--serif); }
+.s-loc .btn { left: calc(var(--u) * 103); top: calc(var(--u) * 679); width: calc(var(--u) * 169); height: calc(var(--u) * 41); display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid #000; outline: 1px solid #fff; outline-offset: calc(var(--u) * 2); font: 400 calc(var(--u) * 15) var(--serif); letter-spacing: .14em; text-decoration: none; color: #000; }
+.s-loc .ad { left: calc(var(--u) * 49); top: calc(var(--u) * 769); width: calc(var(--u) * 278); text-align: center; font: 300 calc(var(--u) * 15) / 1.65 var(--serif); }
+.s-loc .torn.b { top: calc(var(--u) * 936); }
+
+/* ================= 5. ՕՐՎԱ ԾՐԱԳԻՐ ================= */
+.s-plan { height: calc(var(--u) * 820); }
+.s-plan .fade { left: calc(var(--u) * -98); top: 0; width: calc(var(--u) * 573); height: 100%; object-fit: cover; object-position: center 60%; opacity: .2; }
+.s-plan .t-plan { left: calc(var(--u) * 14); top: calc(var(--u) * 70); color: #3f3a3c; font-size: calc(var(--u) * 64); }
+.s-plan .ev { left: calc(var(--u) * 18); width: calc(var(--u) * 300); }
+.s-plan .ev .ti { font: 300 calc(var(--u) * 17) / 1.5 var(--serif); letter-spacing: .04em; }
+.s-plan .ev .pl { font: 300 calc(var(--u) * 10.5) / 1.45 var(--serif); }
+.s-plan .ev .tm { margin-top: calc(var(--u) * 4); font: 400 calc(var(--u) * 50) / 1 var(--script); -webkit-text-stroke: 1px currentColor; letter-spacing: .04em; }
+.s-plan .vl { left: calc(var(--u) * 40); width: 1px; height: calc(var(--u) * 47); background: #1c1c1c; }
+.s-plan .art1 { left: calc(var(--u) * 178); top: calc(var(--u) * 150); width: calc(var(--u) * 190); }
+.s-plan .art2 { left: calc(var(--u) * 238); top: calc(var(--u) * 470); width: calc(var(--u) * 80); }
+.s-plan .torn.b { top: calc(var(--u) * 796); }
+
+/* ================= 6. ԴՐԵՍԿՈԴ ================= */
+.s-dress { height: calc(var(--u) * 703); }
+.s-dress .bgp { left: calc(var(--u) * -47); top: 0; width: calc(var(--u) * 469); height: 100%; object-fit: cover; filter: grayscale(1); }
+.s-dress::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.18); }
+.s-dress > *:not(.bgp) { z-index: 2; }
+.s-dress .t-dr { left: 0; right: 0; top: calc(var(--u) * 340); text-align: center; color: #fff; font-size: calc(var(--u) * 66); }
+.s-dress .tx { left: calc(var(--u) * 50); width: calc(var(--u) * 275); top: calc(var(--u) * 437); text-align: center; color: #fff; font: 300 calc(var(--u) * 18) / 1.5 var(--serif); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.s-dress .art3 { left: calc(var(--u) * 130); top: calc(var(--u) * 500); width: calc(var(--u) * 115); }
+.s-dress .torn.b { top: calc(var(--u) * 680); }
+
+/* ================= 7. ՀԱՐՑԱԹԵՐԹԻԿ ================= */
+.s-rs { height: calc(var(--u) * 760); }
+.s-rs .fade { left: calc(var(--u) * -98); top: 0; width: calc(var(--u) * 573); height: 100%; object-fit: cover; opacity: .2; }
+.s-rs .card { left: calc(var(--u) * 20); top: calc(var(--u) * 90); width: calc(var(--u) * 335); height: calc(var(--u) * 640); background: rgba(255,255,255,.72); border-radius: calc(var(--u) * 168) calc(var(--u) * 168) 0 0; }
+.s-rs .lead { left: calc(var(--u) * 22); width: calc(var(--u) * 331); top: calc(var(--u) * 180); text-align: center; font: 300 calc(var(--u) * 18) / 1.5 var(--serif); }
+.s-rs form { left: calc(var(--u) * 60); width: calc(var(--u) * 255); top: calc(var(--u) * 262); }
+.s-rs .fl { margin-bottom: calc(var(--u) * 18); }
+.s-rs .fl label { display: block; font: 300 calc(var(--u) * 19) / 1.3 var(--serif); }
+.s-rs .fl input, .s-rs .fl textarea { width: 100%; margin-top: calc(var(--u) * 6); border: 0; border-bottom: 1px solid #9a9295; background: transparent; font: 300 calc(var(--u) * 15) var(--serif); color: var(--ink); padding: calc(var(--u) * 4) 0; border-radius: 0; resize: none; }
+.s-rs .fl input::placeholder, .s-rs .fl textarea::placeholder { color: #9a9295; font-size: calc(var(--u) * 11); }
+.s-rs .q { font: 300 calc(var(--u) * 19) / 1.3 var(--serif); margin-bottom: calc(var(--u) * 12); }
+.s-rs .radio { display: flex; align-items: center; gap: calc(var(--u) * 10); min-height: calc(var(--u) * 36); font: 300 calc(var(--u) * 14.5) var(--serif); cursor: pointer; }
+.s-rs .radio input { width: calc(var(--u) * 18); height: calc(var(--u) * 18); accent-color: #8e9bc0; margin: 0; }
+.s-rs .send { display: block; margin: calc(var(--u) * 18) auto 0; width: calc(var(--u) * 116); height: calc(var(--u) * 34); border: 1px solid var(--mauve); border-radius: 999px; background: transparent; color: var(--mauve); font: 300 calc(var(--u) * 12) var(--serif); letter-spacing: .06em; cursor: pointer; }
+.s-rs .bow1 { left: calc(var(--u) * 253); top: calc(var(--u) * 20); width: calc(var(--u) * 110); opacity: .7; }
+.s-rs .bow2 { left: calc(var(--u) * 6); top: calc(var(--u) * 610); width: calc(var(--u) * 100); opacity: .7; }
+.s-rs .torn.b { top: calc(var(--u) * 736); }
+.thanks { text-align: center; } .thanks-t { font: 400 calc(var(--u) * 50) var(--script); -webkit-text-stroke: 1px currentColor; }
+
+/* ================= 8. ԿՍՊԱՍԵՆՔ ՁԵԶ ================= */
+.s-end { height: calc(var(--u) * 701); }
+.s-end .bgp { left: calc(var(--u) * -47); top: 0; width: calc(var(--u) * 469); height: 100%; object-fit: cover; filter: grayscale(1); }
+.s-end > *:not(.bgp) { z-index: 2; color: #fff; }
+.s-end .w1, .s-end .w2, .s-end .w3 { width: calc(var(--u) * 360); font: 300 calc(var(--u) * 29) / 1.35 var(--serif); letter-spacing: .02em; }
+.s-end .w1 { left: calc(var(--u) * 14); top: calc(var(--u) * 58); }
+.s-end .w2 { left: calc(var(--u) * 7); top: calc(var(--u) * 98); text-align: center; }
+.s-end .w3 { left: calc(var(--u) * 0); top: calc(var(--u) * 137); text-align: right; padding-right: calc(var(--u) * 6); }
+.s-end .sc1 { left: calc(var(--u) * 238); top: calc(var(--u) * 166); font-size: calc(var(--u) * 50); }
+.s-end .band { left: 0; right: 0; top: calc(var(--u) * 218); height: calc(var(--u) * 62); background: rgba(255,255,255,.62); }
+.s-end .cdn { left: calc(var(--u) * 20); width: calc(var(--u) * 335); top: calc(var(--u) * 222); display: flex; justify-content: center; align-items: flex-start; color: #434343 !important; }
+.s-end .cdn > div { width: calc(var(--u) * 58); text-align: center; }
+.s-end .cdn b { display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 36); height: calc(var(--u) * 36); margin: 0 auto; border: 1px solid #434343; border-radius: 50%; font: 300 calc(var(--u) * 17) var(--serif); }
+.s-end .cdn span { display: block; margin-top: calc(var(--u) * 3); font: 300 calc(var(--u) * 11) var(--serif); }
+.s-end .cdn .sep { width: calc(var(--u) * 12); padding-top: calc(var(--u) * 6); font: 300 calc(var(--u) * 20) var(--serif); }
+.s-end .sig1 { left: calc(var(--u) * 22); width: calc(var(--u) * 331); top: calc(var(--u) * 574); text-align: center; font: 300 calc(var(--u) * 18) / 1.3 var(--serif); letter-spacing: .04em; }
+.s-end .sig2 { left: 0; right: 0; top: calc(var(--u) * 600); text-align: center; font-size: calc(var(--u) * 50); }
+.made { text-align: center; padding: 22px 16px calc(80px + env(safe-area-inset-bottom, 0px)); font: 300 13px var(--serif); color: #555; background: #fff; }
+
+/* կարուսել */
+.car { overflow: hidden; }
+.car .trk { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.car .trk::-webkit-scrollbar { display: none; }
+.car .trk img { flex: 0 0 100%; width: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; }
+.car .dots { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 10); display: flex; justify-content: center; gap: 7px; }
+.car .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.4); transition: transform .3s, background .3s; cursor: pointer; }
+.car .dots i.on { background: #fff; transform: scale(1.3); }
+.bw img { filter: grayscale(1); }
+.rv { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .op .hint { animation: none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Նարեկ & Աֆելիա — պատվեր 05.12.2026. նկարներն ու տվյալները՝ հաճախորդի նախկին հրավերից (influ-it.ru/narek_afeliya) */
+window.INVITE = {
+  langs: ["hy"],
+  names: { hy: ["Նարեկ", "Աֆելիա"] },
+  date: "2024-10-25T10:00",   // ⚠ հղման ամսաթիվն է (անցած). հաճախորդից ճշտել նոր ամսաթիվը
+  rsvp: { key: "narek-afeliya" },
+  music: false
+};
+</script>
+<script src="/invites/core/core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var K = window.K, C = K.C;
+  var MON = ["հունվարի", "փետրվարի", "մարտի", "ապրիլի", "մայիսի", "հունիսի", "հուլիսի", "օգոստոսի", "սեպտեմբերի", "հոկտեմբերի", "նոյեմբերի", "դեկտեմբերի"];
+  var MONN = ["ՀՈՒՆՎԱՐ", "ՓԵՏՐՎԱՐ", "ՄԱՐՏ", "ԱՊՐԻԼ", "ՄԱՅԻՍ", "ՀՈՒՆԻՍ", "ՀՈՒԼԻՍ", "ՕԳՈՍՏՈՍ", "ՍԵՊՏԵՄԲԵՐ", "ՀՈԿՏԵՄԲԵՐ", "ՆՈՅԵՄԲԵՐ", "ԴԵԿՏԵՄԲԵՐ"];
+  var d = K.date, U = function (v) { return "calc(var(--u) * " + v + ")"; };
+  var MAP = "https://yandex.ru/maps/?text=Mkrtchyans%20Hall%20Masis";
+  var EV = [["ՓԵՍԱՅԻ ՏՈՒՆ", "«Multi Grand Pharaon» հյուրանոց, քոթեջ №1", "10:00"], ["ՀԱՐՍԻ ԱՌԱՎՈՏ", "Ծիծեռնակաբերդի խճուղի 1/3", "11:00"],
+            ["ՊՍԱԿԱԴՐՈՒԹՅՈՒՆ", "Հովհաննավանք, գ. Օհանավան", "13:30"], ["ՀԱՐՍԱՆՅԱՑ ՀԱՆԴԵՍ", "«Mkrtchyans Hall»", "17:00"]];
+  function car(list, cls, style) {
+    return '<div class="car ' + (cls || "") + '"' + (style ? ' style="' + style + '"' : "") + '><div class="trk">' + list.map(function (s) { return '<img src="' + s + '" alt="" loading="lazy">'; }).join("") +
+      '</div><div class="dots">' + list.map(function (s, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div></div>";
+  }
+  // ---------- մեր գծանկարները (նույն ոճով, բարակ գիծ) ----------
+  var glass = function (x, y) { return '<g transform="translate(' + x + " " + y + ')"><path d="M0 0h22c0 7-5 10-11 10S0 7 0 0z"/><path d="M11 10v9M6 20h10"/></g>'; };
+  var tower = '<svg class="art1" viewBox="0 0 190 210" fill="none" stroke="#2a2a2a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' +
+    glass(84, 64) + glass(70, 86) + glass(98, 86) + glass(56, 108) + glass(84, 108) + glass(112, 108) + glass(42, 130) + glass(70, 130) + glass(98, 130) + glass(126, 130) +
+    glass(28, 152) + glass(56, 152) + glass(84, 152) + glass(112, 152) + glass(140, 152) +
+    '<path d="M150 8l26 -6M150 8c-8 6-14 14-20 24l-6 12 10 6 6-12c6-10 10-18 20-24l-10-6z"/><path d="M128 50c-3 4-5 8-5 14M125 50l-3 10"/><path d="M20 175h170"/></svg>';
+  var knife = '<svg class="art2" viewBox="0 0 80 230" fill="none" stroke="#2a2a2a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M40 6c5 20 6 60 4 100h-8c-2-40-1-80 4-100z"/><path d="M36 106h8v8h-8z"/><path d="M38 114c-2 30-2 70 0 100h4c2-30 2-70 0-100"/>' +
+    '<path d="M40 120c-10-8-24-10-28-2s8 12 28 2c20 10 32 6 28-2s-18-6-28 2z"/><path d="M40 122c-6 12-14 26-22 36M40 122c6 12 14 28 20 40"/><path d="M34 214h12"/></svg>';
+  var rings = '<svg class="art3" viewBox="0 0 120 90" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><circle cx="46" cy="52" r="24"/><circle cx="74" cy="52" r="24"/>' +
+    '<path d="M74 28l-6-9 6-7 6 7z"/><path d="M14 20c6 2 10 6 12 12M106 20c-6 2-10 6-12 12"/></svg>';
+  var bow = function (cls) { return '<svg class="' + cls + '" viewBox="0 0 110 90" fill="none" stroke="#6a6266" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M55 40c-14-14-34-22-40-14s8 22 40 14c32 8 46-6 40-14s-26 0-40 14z"/><path d="M50 38c2 4 8 4 10 0"/><path d="M55 42c-8 14-16 30-26 44M55 42c6 16 12 30 22 44"/></svg>'; };
+
+  function page() {
+    var cdn = [["days", "օր"], ["hours", "ժամ"], ["minutes", "րոպե"], ["seconds", "վայրկ."]].map(function (k, i) {
+      return (i ? '<div class="sep">:</div>' : "") + '<div><b data-k="' + k[0] + '">0</b><span>' + k[1] + "</span></div>"; }).join("");
+    return '<div class="col">' +
+      // 2. գլխավոր նկար
+      '<section class="ab s-hero"><img class="ph" src="p2.jpg" alt="Նարեկ և Աֆելիա"><div class="ttl sc">Հարսանյաց հրավեր</div>' +
+        '<svg class="chev" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 6l7 6 7-6M4 12l7 6 7-6"/></svg><div class="torn"></div></section>' +
+      // 3. հարգելի հյուրեր + փոքր նկար (կարուսել) + օրացույց
+      '<section class="ab s-main"><img class="fade" src="p1.jpg" alt="">' +
+        '<div class="t-hi sc rv">Հարգելի՛<br>հյուրեր</div>' +
+        '<div class="tx1 rv">Հրավիրում ենք Ձեզ մեզ հետ միասին բացելու մեր կյանքի նոր էջը։</div>' +
+        '<div class="dt rv">' + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear() + "թ.</div>" +
+        '<div class="tx2 rv">Ուրախ կլինենք կիսել Ձեզ հետ մեզ համար անկրկնելի օրվա բերկրանքը՝<i>մեր հարսանիքի օրվա։</i></div>' +
+        '<div class="mono rv" aria-hidden="true"><b>Ն</b><b>Ա</b></div>' +
+        car(["p5.jpg", "p6.jpg", "p4.jpg"], "smallcar bw") +
+        '<div class="mo">' + MONN[d.getMonth()] + '</div><div class="cal">' + K.calendarCells() + '</div><div class="torn b"></div></section>' +
+      // 4. վայրը
+      '<section class="ab s-loc">' + car(["p1.jpg", "p2.jpg", "p4.jpg"], "frame") + '<div class="t-loc sc">Վայրը</div>' +
+        '<div class="pl rv">Ռեստորան<br>«Mkrtchyans Hall»</div><a class="btn" href="' + MAP + '" target="_blank" rel="noopener">ՔԱՐՏԵԶ</a>' +
+        '<div class="ad rv">Էջմիածնի խճուղի 2/10,<br>ք. Մասիս</div><div class="torn b"></div></section>' +
+      // 5. ծրագիր
+      '<section class="ab s-plan"><img class="fade" src="p2.jpg" alt=""><div class="t-plan sc rv">Օրվա ծրագիր</div>' + tower + knife +
+        EV.map(function (e, i) { var y = 162 + i * 160;
+          return '<div class="ev rv" style="top:' + U(y) + '"><div class="ti">' + e[0] + '</div><div class="pl">' + e[1] + '</div><div class="tm">' + e[2] + "</div></div>" +
+            (i < 3 ? '<i class="vl" style="top:' + U(y + 136) + '"></i>' : ""); }).join("") + '<div class="torn b"></div></section>' +
+      // 6. դրեսկոդ
+      '<section class="ab s-dress"><img class="bgp" src="p4.jpg" alt=""><div class="t-dr sc rv">Դրեսկոդ</div>' +
+        '<div class="tx rv">Տղամարդիկ՝ դասական,<br>տիկնայք՝ երեկոյան զգեստներով</div>' + rings + '<div class="torn b"></div></section>' +
+      // 7. հարցաթերթիկ
+      '<section class="ab s-rs"><img class="fade" src="p1.jpg" alt=""><div class="card"></div>' + bow("bow1") + bow("bow2") +
+        '<div class="lead rv">Խնդրում ենք հաստատել Ձեր ներկայությունը տոնակատարությանը</div>' +
+        '<form id="rf"><div class="fl"><label for="rn">Ձեր անունը, ազգանունը</label><input id="rn" name="name" required autocomplete="name" placeholder="Հյուրի անունը, ազգանունը"></div>' +
+        '<div class="fl"><label for="rno">Նշեք ներկա գտնվող ընտանիքի բոլոր անդամների անունները</label><textarea id="rno" name="note" rows="1" placeholder="Ընտանիքի անդամներ"></textarea></div>' +
+        '<div class="q">Կներկայանա՞ք տոնակատարությանը</div>' +
+        '<label class="radio"><input type="radio" name="attend" value="yes" checked>Այո, սիրով</label><label class="radio"><input type="radio" name="attend" value="no">Ցավոք, չեմ կարող</label>' +
+        '<button class="send" type="submit">Ուղարկել</button></form><div class="torn b"></div></section>' +
+      // 8. կսպասենք Ձեզ
+      '<section class="ab s-end"><img class="bgp" src="p6.jpg" alt="">' +
+        '<div class="w1">ՈՒՐԱԽ</div><div class="w2">ԿԼԻՆԵՆՔ</div><div class="w3">ՏԵՍՆԵԼ</div><div class="sc1 sc">Ձեզ…</div>' +
+        '<div class="band"></div><div class="cdn" data-cd>' + cdn + "</div>" +
+        '<div class="sig1">ՍԻՐՈՎ՝</div><div class="sig2 sc">Նարեկ և Աֆելիա</div></section>' +
+      '<footer class="made">Հրավիրատոմսը ստեղծվել է <a href="https://hravirir.am" target="_blank" rel="noopener">www.hravirir.am</a>-ի կողմից</footer></div>';
+  }
+  function carousels() {
+    Array.prototype.forEach.call(document.querySelectorAll(".car"), function (c) {
+      var trk = c.querySelector(".trk"), dots = c.querySelectorAll(".dots i"), n = dots.length, cur = 0, user = false;
+      function set(i) { cur = i; for (var k = 0; k < n; k++) dots[k].className = k === i ? "on" : ""; }
+      trk.addEventListener("scroll", function () { set(Math.round(trk.scrollLeft / trk.clientWidth) % n); }, { passive: true });
+      ["touchstart", "pointerdown", "wheel"].forEach(function (ev) { trk.addEventListener(ev, function () { user = true; }, { passive: true }); });
+      Array.prototype.forEach.call(dots, function (dt, i) { dt.onclick = function () { user = true; trk.scrollTo({ left: i * trk.clientWidth, behavior: "smooth" }); }; });
+      setInterval(function () { var r = trk.getBoundingClientRect(); if (!user && r.top < innerHeight && r.bottom > 0) trk.scrollTo({ left: ((cur + 1) % n) * trk.clientWidth, behavior: "smooth" }); }, 3800);
+    });
+  }
+  document.getElementById("app").innerHTML = "<main>" + page() + "</main>" + K.chrome();
+  K.reveal(); K.countdown(false); K.rsvp(document.getElementById("rf")); K.bindChrome(function () {}); carousels();
+
+  // 1. բացման էկրան
+  if (!K.PREVIEW) {
+    var op = document.createElement("div"); op.className = "op"; op.setAttribute("role", "button"); op.tabIndex = 0;
+    op.innerHTML = '<div class="in"><div class="bg"></div><i class="ln l1"></i><i class="ln l2"></i><b class="mn1 sc">Ն</b><b class="mn2 sc">Ա</b>' +
+      '<span class="na sc">Նարեկ</span><span class="nb sc">Աֆելիա</span><div class="hint">Սեղմեք էկրանին,<br>որպեսզի բացեք հրավերը</div><div class="torn"></div></div>';
+    document.body.appendChild(op); document.documentElement.classList.add("op-lock");
+    var go = function () { if (op.classList.contains("bye")) return; try { if (C.music) K.music.play(); } catch (e) {} op.classList.add("bye"); document.documentElement.classList.remove("op-lock"); window.scrollTo(0, 0); setTimeout(function () { op.remove(); }, 1100); };
+    op.addEventListener("click", go);
+    op.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  }
+})();
+</script>
+</body>
+</html>
