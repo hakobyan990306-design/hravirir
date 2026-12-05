@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f3520">
+<title>Բանակից վերադարձ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&display=swap">
+<link rel="preload" href="../../fonts/ArmCoronetU.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../core/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ======== ԱՅՍՏԵՂ ԼՐԱՑՐԵՔ ՀԱՃԱԽՈՐԴԻ ՏՎՅԱԼՆԵՐԸ ======== */
+window.INVITE = {
+  demo: { id: "army-return", name: "Բանակից վերադարձ" },   // իրական հրավերում ջնջեք
+  langs: ["hy"],
+  names: { hy: ["Արամ"] },                 // զինվորի անունը
+  surname: { hy: "Սարգսյան" },             // ազգանունը (ժետոնի վրա)
+  family: { hy: "Սարգսյանների ընտանիք" },   // ով է հրավիրում
+  service: { from: "2024-12-10", to: "2026-12-10" },   // զորակոչ → զորացրում
+  date: "2026-12-20T18:00",
+  photo: "",                               // զինվորի լուսանկարը (ոչ պարտադիր)
+  text: {
+    hy: "Երկու տարվա սպասումն ավարտվեց։ Մեր որդին պատվով ծառայեց հայրենիքին և վերադառնում է տուն։\nՍիրով հրավիրում ենք Ձեզ միասին դիմավորելու նրան, կիսելու մեր ուրախությունը և բարձրացնելու առաջին բաժակը՝ նրա բարի վերադարձի կենացը։"
+  },
+  events: [
+    { time: "17:00", title: { hy: "Դիմավորում" }, place: { hy: "Սարգսյանների տուն" },
+      address: { hy: "Երևան, Դավթաշեն, 3-րդ թաղամաս 21" }, map: "https://maps.google.com/?q=Davtashen+Yerevan" },
+    { time: "19:00", title: { hy: "Տոնական ընթրիք" }, place: { hy: "«Արարատ» ռեստորան" },
+      address: { hy: "Երևան, Արշակունյաց պողոտա 14" }, map: "https://maps.google.com/?q=Arshakunyats+14+Yerevan" }
+  ],
+  rsvp: { deadline: "2026-12-14", whatsapp: "37499741574" },
+  music: true
+};
+</script>
+<script src="../core/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
