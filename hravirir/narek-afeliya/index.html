@@ -35,6 +35,10 @@ body { background: #e9e5e1; color: var(--ink); font-family: var(--serif); font-w
 a { color: inherit; }
 img { display: block; }
 .col { position: relative; width: min(100vw, 430px); margin: 0 auto; background: #f9f8f8; overflow: hidden; }
+/* ամբողջ հրավերի միակ ֆոնը՝ հաճախորդի նկարը (p2), առանց մեծացման՝ էկրանին ամրացված, խամրած (տիրոջ խնդրանքով, 06.12) */
+.gbg { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: min(100vw, 430px); height: 100vh; height: 100lvh; z-index: 0; pointer-events: none;
+  background: url("p2.jpg") center center / 100% auto no-repeat; opacity: .26; }   /* ամբողջ նկարը՝ լայնությամբ, առանց մեծացնելու */
+.col > section, .col > footer { z-index: 1; }
 /* երգ կա՝ երաժշտության կոճակը (core-ի) թողնում ենք տեսանելի */
 /* «Tilda zero block»-ի պես՝ ամեն ինչ բացարձակ դիրքով, 375-ի հաշվարկով */
 .ab { position: relative; width: 100%; }
@@ -102,8 +106,8 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .s-main .torn.b { top: calc(var(--u) * 1418); }
 
 /* ================= 4. ՎԱՅՐԸ (մետաքսի ֆոն) ================= */
-.s-loc { height: calc(var(--u) * 960); background: url("silk.jpg") center / cover; }
-.s-loc::before { content: ""; position: absolute; inset: 0; background: rgba(249,246,242,.35); }
+.s-loc { height: calc(var(--u) * 960); }
+
 .s-loc .frame { left: calc(var(--u) * 53); top: calc(var(--u) * 110); width: calc(var(--u) * 270); height: calc(var(--u) * 402); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
 .s-loc .frame .trk img { height: calc(var(--u) * 402); }
 .s-loc .t-loc { left: 0; right: 0; top: calc(var(--u) * 470); text-align: center; color: #5a5155; font-size: calc(var(--u) * 66); z-index: 3; opacity: .9; }
@@ -239,12 +243,12 @@ window.INVITE = {
   function page() {
     var cdn = [["days", "օր"], ["hours", "ժամ"], ["minutes", "րոպե"], ["seconds", "վայրկ."]].map(function (k, i) {
       return (i ? '<div class="sep">:</div>' : "") + '<div><b data-k="' + k[0] + '">0</b><span>' + k[1] + "</span></div>"; }).join("");
-    return '<div class="col">' +
+    return '<div class="col"><div class="gbg"></div>' +
       // 2. գլխավոր նկար
-      '<section class="ab s-hero"><img class="ph" src="p2.jpg" alt="Արման և Անի"><div class="ttl sc">Հարսանյաց հրավեր</div>' +
+      '<section class="ab s-hero"><img class="ph" src="p1.jpg" alt="Արման և Անի"><div class="ttl sc">Հարսանյաց հրավեր</div>' +
         '<svg class="chev" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 6l7 6 7-6M4 12l7 6 7-6"/></svg><div class="torn"></div></section>' +
       // 3. հարգելի հյուրեր + փոքր նկար (կարուսել) + օրացույց
-      '<section class="ab s-main"><img class="fade" src="p1.jpg" alt="">' +
+      '<section class="ab s-main">' +
         '<div class="t-hi sc rv">Հարգելի՛<br>հյուրեր</div>' +
         '<div class="tx1 rv">Հրավիրում ենք Ձեզ մեզ հետ միասին բացելու մեր կյանքի նոր էջը։</div>' +
         '<div class="dt rv">' + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear() + "թ.</div>" +
@@ -257,7 +261,7 @@ window.INVITE = {
         '<div class="pl rv">Ռեստորան<br>«Narek Music Hall»</div><a class="btn" href="' + MAP + '" target="_blank" rel="noopener">ՔԱՐՏԵԶ</a>' +
         '<div class="ad rv">Գեղարքունիքի մարզ,<br>գ. Գանձակի մոտ</div><div class="torn b"></div></section>' +
       // 5. ծրագիր
-      '<section class="ab s-plan"><img class="fade" src="p2.jpg" alt=""><div class="t-plan sc rv">Օրվա ծրագիր</div>' + tower + knife +
+      '<section class="ab s-plan"><div class="t-plan sc rv">Օրվա ծրագիր</div>' + tower + knife +
         EV.map(function (e, i) { var y = 162 + i * 160;
           return '<div class="ev rv" style="top:' + U(y) + '"><div class="ti">' + e[0] + '</div><div class="pl">' + e[1] + '</div><div class="tm">' + e[2] + "</div>" +
             // քարտեզի կոճակ՝ նշանով, որ պարզ լինի (տիրոջ խնդրանքով)
@@ -265,7 +269,7 @@ window.INVITE = {
             (i < 3 ? '<i class="vl" style="top:' + U(y + 136) + '"></i>' : ""); }).join("") + '<div class="torn b"></div></section>' +
       // 6. դրեսկոդ՝ հանված (տիրոջ խնդրանքով, 06.12)
       // 7. հարցաթերթիկ
-      '<section class="ab s-rs"><img class="fade" src="p1.jpg" alt=""><div class="card"></div>' + bow("bow1") + bow("bow2") +
+      '<section class="ab s-rs"><div class="card"></div>' + bow("bow1") + bow("bow2") +
         '<div class="lead rv">Խնդրում ենք հաստատել Ձեր ներկայությունը տոնակատարությանը</div>' +
         '<form id="rf"><div class="fl"><label for="rn">Ձեր անունը, ազգանունը</label><input id="rn" name="name" required autocomplete="name" placeholder="Հյուրի անունը, ազգանունը"></div>' +
         '<div class="fl"><label for="rno">Նշեք ներկա գտնվող ընտանիքի բոլոր անդամների անունները</label><textarea id="rno" name="note" rows="1" placeholder="Ընտանիքի անդամներ"></textarea></div>' +
@@ -273,7 +277,7 @@ window.INVITE = {
         '<label class="radio"><input type="radio" name="attend" value="yes" checked>Այո, սիրով</label><label class="radio"><input type="radio" name="attend" value="no">Ցավոք, չեմ կարող</label>' +
         '<button class="send" type="submit">Ուղարկել</button></form><div class="torn b"></div></section>' +
       // 8. կսպասենք Ձեզ
-      '<section class="ab s-end"><img class="bgp" src="p6.jpg" alt="">' +
+      '<section class="ab s-end"><img class="bgp" src="p2.jpg" alt="">' +
         '<div class="w1">ՈՒՐԱԽ</div><div class="w2">ԿԼԻՆԵՆՔ</div><div class="w3">ՏԵՍՆԵԼ</div><div class="sc1 sc">Ձեզ…</div>' +
         '<div class="band"></div><div class="cdn" data-cd>' + cdn + "</div>" +
         '<div class="sig1">ՍԻՐՈՎ՝</div><div class="sig2">Արման և Անի</div></section>' +
