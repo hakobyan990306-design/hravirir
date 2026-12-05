@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&family=Cormorant+Garamond:wght@300;500&display=swap">
 <link rel="preload" href="/fonts/FMBF_Wien.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/invites/core/core.css">
 <style>
@@ -40,8 +40,8 @@ img { display: block; }
   opacity: .3; overflow: hidden; }
 /* վերևի/ներքևի դատարկ շերտերը՝ նույն նկարի մշուշոտ տարբերակով, վրան՝ ամբողջ նկարը լայնությամբ, առանց մեծացնելու */
 .gbg::before, .gbg::after { content: ""; position: absolute; inset: 0; }
-.gbg::before { inset: -30px; background: url("p2.jpg") center / cover no-repeat; filter: blur(18px); }
-.gbg::after { background: url("p2.jpg") center center / 128% auto no-repeat; }   /* մի քիչ մեծացված (տիրոջ խնդրանքով) */
+.gbg::before { inset: -30px; background: url("p1.jpg") center / cover no-repeat; filter: blur(18px); }
+.gbg::after { background: url("p1.jpg") center center / 128% auto no-repeat; }   /* մի քիչ մեծացված (տիրոջ խնդրանքով) */
 .col > section, .col > footer { z-index: 1; }
 /* երգ կա՝ երաժշտության կոճակը (core-ի) թողնում ենք տեսանելի */
 /* «Tilda zero block»-ի պես՝ ամեն ինչ բացարձակ դիրքով, 375-ի հաշվարկով */
@@ -59,7 +59,7 @@ img { display: block; }
 html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .op { position: fixed; inset: 0; z-index: 200; cursor: pointer; background: #333; transition: opacity 1s ease; -webkit-tap-highlight-color: transparent; }
 .op .in { position: relative; width: min(100vw, 430px); height: 100%; margin: 0 auto; overflow: hidden; }
-.op .bg { position: absolute; inset: 0; background: url("p1.jpg") center 30% / cover no-repeat; filter: brightness(.88); }   /* նկարները՝ բնօրինակ գույներով (տիրոջ խնդրանքով) */
+.op .bg { position: absolute; inset: 0; background: url("p2.jpg") center 30% / cover no-repeat; filter: brightness(.88); }   /* նկարները՝ բնօրինակ գույներով (տիրոջ խնդրանքով) */
 .op .in > * { position: absolute; color: #fff; }
 .op .ln { height: 1px; background: rgba(255,255,255,.9); }
 .op .l1 { left: calc(var(--u) * 205); right: 0; top: calc(var(--u) * 137); }
@@ -67,13 +67,14 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 /* մոնոգրամն ու անունները՝ Wien (տիրոջ խնդրանքով), անունները՝ մոնոգրամից հեռու, որ իրար վրա չընկնեն */
 /* «Ա» մեծատառը Wien-ում չի կարդացվում. մոնոգրամն ու անունների առաջին տառը՝ Coronet (տիրոջ խնդրանքով) */
 @font-face { font-family: "Coronet"; src: url("/fonts/ArmCoronetU.woff2") format("woff2"); font-display: swap; }
-.op .mn1, .op .mn2 { font-family: "Coronet", serif; font-size: calc(var(--u) * 92); -webkit-text-stroke-width: .5px; }
+/* բացման էկրանի մոնոգրամն ու անունները՝ լատինատառ (տիրոջ խնդրանքով), ինչպես օրինակում */
+.op .mn1, .op .mn2 { font: 300 calc(var(--u) * 104) / 1 "Cormorant Garamond", Georgia, serif; -webkit-text-stroke: 0; }
 .op .cap { font-family: "Coronet", serif; font-style: normal; font-size: .82em; -webkit-text-stroke-width: .35px; margin-right: .14em; }   /* տարածություն հաջորդ տառից */
-.op .mn1 { left: calc(var(--u) * 126); top: calc(var(--u) * 34); }
-.op .mn2 { left: calc(var(--u) * 150); top: calc(var(--u) * 112); }
-.op .na, .op .nb { width: calc(var(--u) * 160); text-align: center; font-size: calc(var(--u) * 60); -webkit-text-stroke-width: 1.1px; }
-.op .na { left: calc(var(--u) * 212); top: calc(var(--u) * 66); }
-.op .nb { left: calc(var(--u) * -4); top: calc(var(--u) * 164); }
+.op .mn1 { left: calc(var(--u) * 140); top: calc(var(--u) * 42); }
+.op .mn2 { left: calc(var(--u) * 168); top: calc(var(--u) * 116); }
+.op .na, .op .nb { width: calc(var(--u) * 170); text-align: center; font: 500 calc(var(--u) * 28) / 1 "Cormorant Garamond", Georgia, serif; letter-spacing: .1em; -webkit-text-stroke: 0; }
+.op .na { left: calc(var(--u) * 205); top: calc(var(--u) * 100); }
+.op .nb { left: calc(var(--u) * 0); top: calc(var(--u) * 168); }
 .op .hint { left: calc(var(--u) * 50); width: calc(var(--u) * 275); top: calc(var(--u) * 563); text-align: center; font: 400 calc(var(--u) * 18) / 1.55 var(--serif); text-shadow: 0 1px 8px rgba(0,0,0,.5); animation: hint 2.2s ease-in-out infinite; }
 .op .torn { top: auto; bottom: calc(var(--u) * -14); background: #d9cbb7; }
 @keyframes hint { 50% { opacity: .55; } }
@@ -304,8 +305,8 @@ window.INVITE = {
   // 1. բացման էկրան
   if (!K.PREVIEW) {
     var op = document.createElement("div"); op.className = "op"; op.setAttribute("role", "button"); op.tabIndex = 0;
-    op.innerHTML = '<div class="in"><div class="bg"></div><i class="ln l1"></i><i class="ln l2"></i><b class="mn1 sc">Ա</b><b class="mn2 sc">Ա</b>' +
-      '<span class="na sc"><i class="cap">Ա</i>րման</span><span class="nb sc"><i class="cap">Ա</i>նի</span><div class="hint">Սեղմեք էկրանին,<br>որպեսզի բացեք հրավերը</div><div class="torn"></div></div>';
+    op.innerHTML = '<div class="in"><div class="bg"></div><i class="ln l1"></i><i class="ln l2"></i><b class="mn1">A</b><b class="mn2">A</b>' +
+      '<span class="na">ARMAN</span><span class="nb">ANI</span><div class="hint">Սեղմեք էկրանին,<br>որպեսզի բացեք հրավերը</div><div class="torn"></div></div>';
     document.body.appendChild(op); document.documentElement.classList.add("op-lock");
     var go = function () { if (op.classList.contains("bye")) return; try { if (C.music) K.music.play(); } catch (e) {} op.classList.add("bye"); document.documentElement.classList.remove("op-lock"); window.scrollTo(0, 0); setTimeout(function () { op.remove(); }, 1100); };
     op.addEventListener("click", go);
