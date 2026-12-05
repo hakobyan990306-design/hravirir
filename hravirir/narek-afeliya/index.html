@@ -47,7 +47,7 @@ img { display: block; }
 .sc { font-family: var(--script); font-weight: 400; -webkit-text-stroke: 1px currentColor; paint-order: stroke fill; line-height: 1.1; }
 .sr { font-family: var(--serif); }
 /* պատառոտված թղթի շերտ (մերը, SVG) */
-.torn { left: calc(var(--u) * -20); width: calc(var(--u) * 415); height: calc(var(--u) * 40); z-index: 5; background: #efebe7;
+.torn { left: -12px; right: -12px; width: auto; height: calc(var(--u) * 40);   /* ամբողջ լայնությամբ */ z-index: 5; background: #efebe7;
   -webkit-mask: var(--tm) center / 100% 100% no-repeat; mask: var(--tm) center / 100% 100% no-repeat; filter: drop-shadow(0 -1px 1px rgba(0,0,0,.08)); }
 :root { --tm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 9l7 2 5-4 8 3 6-2 9 4 5-5 8 3 10-2 6 4 8-5 7 3 9-4 6 5 8-3 7 4 9-5 8 4 9-3 5 4 10-5 7 3 8-4 8 5 9-4 6 3 9-3 7 4 6-5 9 4 8-4 7 5 8-3 9 4 6-4 9 3 8-4 7 5 9-4 8 3 6-4 9 4 8-5 7 4V31l-7-3-8 4-7-3-9 4-6-4-9 3-7-4-8 5-9-3-6 3-9-4-8 4-7-3-8 4-9-5-6 4-9-3-7 4-8-4-6 3-9-4-8 5-7-3-9 3-8-4-6 4-9-3-8 4-7-5-9 4-6-3-8 4-9-4-7 3-8-4-6 4-9-3-5 4-10-4-7 3-8-5-6 4-9-3-8 4-5-3V9z'/%3E%3C/svg%3E"); }
 
@@ -118,7 +118,7 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .s-loc .torn.b { top: calc(var(--u) * 936); }
 
 /* ================= 5. ՕՐՎԱ ԾՐԱԳԻՐ ================= */
-.s-plan { height: calc(var(--u) * 820); }
+.s-plan { height: calc(var(--u) * 940); }
 .s-plan .fade { left: calc(var(--u) * -98); top: 0; width: calc(var(--u) * 573); height: 100%; object-fit: cover; object-position: center 60%; opacity: .2; }
 .s-plan .t-plan { left: calc(var(--u) * 14); top: calc(var(--u) * 70); color: #3f3a3c; font-size: calc(var(--u) * 64); }
 .s-plan .ev { left: calc(var(--u) * 18); width: calc(var(--u) * 300); }
@@ -128,10 +128,10 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .s-plan .mapb { display: inline-flex; align-items: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 6); padding: calc(var(--u) * 5) calc(var(--u) * 12) calc(var(--u) * 5) calc(var(--u) * 9);
   border: 1px solid #1c1c1c; border-radius: 999px; background: rgba(255,255,255,.7); color: #1c1c1c; text-decoration: none; font: 400 calc(var(--u) * 10.5) / 1 var(--serif); letter-spacing: .08em; }
 .s-plan .mapb svg { width: calc(var(--u) * 14); height: calc(var(--u) * 14); flex: none; }
-.s-plan .vl { left: calc(var(--u) * 40); width: 1px; height: calc(var(--u) * 47); background: #1c1c1c; }
+.s-plan .vl { left: calc(var(--u) * 40); width: 1px; height: calc(var(--u) * 34); background: #1c1c1c; }
 .s-plan .art1 { left: calc(var(--u) * 178); top: calc(var(--u) * 150); width: calc(var(--u) * 190); }
-.s-plan .art2 { left: calc(var(--u) * 238); top: calc(var(--u) * 470); width: calc(var(--u) * 80); }
-.s-plan .torn.b { top: calc(var(--u) * 796); }
+.s-plan .art2 { left: calc(var(--u) * 238); top: calc(var(--u) * 560); width: calc(var(--u) * 80); }
+.s-plan .torn.b { top: calc(var(--u) * 916); }
 
 /* ================= 6. ԴՐԵՍԿՈԴ ================= */
 .s-dress { height: calc(var(--u) * 703); }
@@ -263,11 +263,11 @@ window.INVITE = {
         '<div class="ad rv">Գեղարքունիքի մարզ,<br>գ. Գանձակի մոտ</div><div class="torn b"></div></section>' +
       // 5. ծրագիր
       '<section class="ab s-plan"><div class="t-plan sc rv">Օրվա ծրագիր</div>' + tower + knife +
-        EV.map(function (e, i) { var y = 162 + i * 160;
+        EV.map(function (e, i) { var y = 162 + i * 190;   // քարտեզի կոճակի պատճառով՝ ավելի մեծ քայլ
           return '<div class="ev rv" style="top:' + U(y) + '"><div class="ti">' + e[0] + '</div><div class="pl">' + e[1] + '</div><div class="tm">' + e[2] + "</div>" +
             // քարտեզի կոճակ՝ նշանով, որ պարզ լինի (տիրոջ խնդրանքով)
             '<a class="mapb" href="' + EVMAP[i] + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>ՏԵՍՆԵԼ ՔԱՐՏԵԶՈՒՄ</a></div>' +
-            (i < 3 ? '<i class="vl" style="top:' + U(y + 136) + '"></i>' : ""); }).join("") + '<div class="torn b"></div></section>' +
+            (i < 3 ? '<i class="vl" style="top:' + U(y + 146) + '"></i>' : ""); }).join("") + '<div class="torn b"></div></section>' +
       // 6. դրեսկոդ՝ հանված (տիրոջ խնդրանքով, 06.12)
       // 7. հարցաթերթիկ
       '<section class="ab s-rs"><div class="card"></div>' + bow("bow1") + bow("bow2") +
