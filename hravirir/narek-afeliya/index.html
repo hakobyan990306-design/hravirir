@@ -100,8 +100,9 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .s-main .mono b { position: absolute; font: 300 calc(var(--u) * 66) / 1 "Cormorant Garamond", Georgia, serif; }
 .s-main .mono b:first-child { left: 0; top: 0; } .s-main .mono b:last-child { left: calc(var(--u) * 18); top: calc(var(--u) * 44); }
 /* փոքր նկարը՝ կարուսել */
-.s-main .smallcar { left: calc(var(--u) * 89.5); top: calc(var(--u) * 700); width: calc(var(--u) * 196); height: calc(var(--u) * 260); }
-.s-main .smallcar .trk img { height: calc(var(--u) * 260); }
+.s-main .smallcar { left: calc(var(--u) * 22); top: calc(var(--u) * 690); width: calc(var(--u) * 331); height: calc(var(--u) * 290); box-shadow: 0 8px 22px rgba(0,0,0,.15); }   /* մեքենայի մոտ նկարը (հորիզոնական), ինչպես հաճախորդի նմուշում */
+.s-main .smallcar .dots { display: none; }
+.s-main .smallcar .trk img { height: calc(var(--u) * 290); object-position: 30% center; }
 .s-main .mo { left: calc(var(--u) * 61); top: calc(var(--u) * 1113); width: calc(var(--u) * 253); text-align: center; color: var(--mauve); font: 300 calc(var(--u) * 21) / 1.5 var(--serif); letter-spacing: 2px; }
 .s-main .cal { left: calc(var(--u) * 30); top: calc(var(--u) * 1168); width: calc(var(--u) * 315); display: grid; grid-template-columns: repeat(7, 1fr); row-gap: calc(var(--u) * 12);
   text-align: center; color: var(--mauve); font: 300 calc(var(--u) * 16) / 1.3 var(--serif); }
@@ -201,7 +202,7 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .op .hint { animation: none; } }
 /* ===== ամենուր նույն դասական տառատեսակը (հաճախորդի խնդրանքով, 06.12). գեղագիր Wien-ը՝ հանված ===== */
 .sc { font-family: "Noto Serif Armenian", "Cormorant Garamond", Georgia, serif !important; font-weight: 300 !important; -webkit-text-stroke: 0 !important; letter-spacing: .02em; }
-.s-hero .ttl { top: calc(var(--u) * 18); color: #fff; font-size: calc(var(--u) * 22) !important; letter-spacing: .12em; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.s-hero .ttl { top: calc(var(--u) * 18); color: #fff; font-size: calc(var(--u) * 22) !important; letter-spacing: .12em; text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 14px rgba(0,0,0,.55); }
 .s-main .t-hi { font-size: calc(var(--u) * 44) !important; line-height: 1.15 !important; }
 .s-loc .t-loc { font-size: calc(var(--u) * 40) !important; opacity: 1; }
 .s-plan .t-plan { font-size: calc(var(--u) * 44) !important; }
@@ -261,7 +262,7 @@ window.INVITE = {
       return (i ? '<div class="sep">:</div>' : "") + '<div><b data-k="' + k[0] + '">0</b><span>' + k[1] + "</span></div>"; }).join("");
     return '<div class="col"><div class="gbg"></div>' +
       // 2. գլխավոր նկար
-      '<section class="ab s-hero"><img class="ph" src="p4.jpg" alt="Արման և Անի"><div class="ttl sc">Հարսանյաց հրավեր</div>' +
+      '<section class="ab s-hero"><img class="ph" src="p7.jpg" alt="Արման և Անի"><div class="ttl sc">Հարսանյաց հրավեր</div>' +
         '<svg class="chev" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 6l7 6 7-6M4 12l7 6 7-6"/></svg><div class="torn"></div></section>' +
       // 3. հարգելի հյուրեր + փոքր նկար (կարուսել) + օրացույց
       '<section class="ab s-main">' +
@@ -270,7 +271,7 @@ window.INVITE = {
         '<div class="dt rv">' + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear() + "թ.</div>" +
         '<div class="tx2 rv">Ուրախ կլինենք կիսել Ձեզ հետ մեզ համար անկրկնելի օրվա բերկրանքը՝<i>մեր հարսանիքի օրվա։</i></div>' +
         '<div class="mono rv" aria-hidden="true"><b>A</b><b>A</b></div>' +
-        car(["p5.jpg", "p1.jpg"], "smallcar bw") +
+        car(["p8.jpg"], "smallcar") +
         '<div class="mo">' + MONN[d.getMonth()] + '</div><div class="cal">' + K.calendarCells() + '</div><div class="torn b"></div></section>' +
       // 4. վայրը
       '<section class="ab s-loc">' + car(["p2.jpg", "p5.jpg"], "frame") + '<div class="t-loc sc">Վայրը</div>' +
