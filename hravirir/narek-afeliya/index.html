@@ -59,11 +59,12 @@ img { display: block; }
 html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .op { position: fixed; inset: 0; z-index: 200; cursor: pointer; background: #333; transition: opacity 1s ease; -webkit-tap-highlight-color: transparent; }
 .op .in { position: relative; width: min(100vw, 430px); height: 100%; margin: 0 auto; overflow: hidden; }
-.op .bg { position: absolute; inset: 0; background: url("p2.jpg") center 30% / cover no-repeat; filter: brightness(.88); }   /* նկարները՝ բնօրինակ գույներով (տիրոջ խնդրանքով) */
+.op .bg { position: absolute; inset: 0; background: url("p3.jpg") center 30% / cover no-repeat; filter: brightness(.88); }   /* նկարները՝ բնօրինակ գույներով (տիրոջ խնդրանքով) */
 .op .in > * { position: absolute; color: #fff; }
-.op .ln { height: 1px; background: rgba(255,255,255,.9); }
-.op .l1 { left: calc(var(--u) * 205); right: 0; top: calc(var(--u) * 137); }
-.op .l2 { left: 0; width: calc(var(--u) * 150); top: calc(var(--u) * 158); }
+/* բարակ գծերի փոխարեն՝ զարդանախշ գծեր (հաճախորդի նմուշով) */
+.op .fl { height: calc(var(--u) * 22); }
+.op .f1 { left: calc(var(--u) * 210); width: calc(var(--u) * 160); top: calc(var(--u) * 132); }
+.op .f2 { left: calc(var(--u) * 4); width: calc(var(--u) * 150); top: calc(var(--u) * 132); transform: scaleX(-1); }
 /* մոնոգրամն ու անունները՝ Wien (տիրոջ խնդրանքով), անունները՝ մոնոգրամից հեռու, որ իրար վրա չընկնեն */
 /* «Ա» մեծատառը Wien-ում չի կարդացվում. մոնոգրամն ու անունների առաջին տառը՝ Coronet (տիրոջ խնդրանքով) */
 @font-face { font-family: "Coronet"; src: url("/fonts/ArmCoronetU.woff2") format("woff2"); font-display: swap; }
@@ -96,7 +97,7 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .s-main .tx2 { left: calc(var(--u) * 22); top: calc(var(--u) * 334); width: calc(var(--u) * 316); font: 300 calc(var(--u) * 17) / 1.55 var(--serif); color: #2b2628; }
 .s-main .tx2 i { display: block; margin-top: calc(var(--u) * 10); font-style: italic; }
 .s-main .mono { left: calc(var(--u) * 150); top: calc(var(--u) * 520); width: calc(var(--u) * 80); height: calc(var(--u) * 110); color: #2b2628; }
-.s-main .mono b { position: absolute; font: 200 calc(var(--u) * 58) / 1 var(--serif); }
+.s-main .mono b { position: absolute; font: 300 calc(var(--u) * 66) / 1 "Cormorant Garamond", Georgia, serif; }
 .s-main .mono b:first-child { left: 0; top: 0; } .s-main .mono b:last-child { left: calc(var(--u) * 18); top: calc(var(--u) * 44); }
 /* փոքր նկարը՝ կարուսել */
 .s-main .smallcar { left: calc(var(--u) * 89.5); top: calc(var(--u) * 700); width: calc(var(--u) * 196); height: calc(var(--u) * 260); }
@@ -198,6 +199,15 @@ html.op-lock, html.op-lock body { overflow: hidden; height: 100%; }
 .rv { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .op .hint { animation: none; } }
+/* ===== ամենուր նույն դասական տառատեսակը (հաճախորդի խնդրանքով, 06.12). գեղագիր Wien-ը՝ հանված ===== */
+.sc { font-family: "Noto Serif Armenian", "Cormorant Garamond", Georgia, serif !important; font-weight: 300 !important; -webkit-text-stroke: 0 !important; letter-spacing: .02em; }
+.s-hero .ttl { top: calc(var(--u) * 18); color: #fff; font-size: calc(var(--u) * 22) !important; letter-spacing: .12em; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.s-main .t-hi { font-size: calc(var(--u) * 44) !important; line-height: 1.15 !important; }
+.s-loc .t-loc { font-size: calc(var(--u) * 40) !important; opacity: 1; }
+.s-plan .t-plan { font-size: calc(var(--u) * 44) !important; }
+.s-plan .ev .tm { font: 200 calc(var(--u) * 46) / 1 "Noto Serif Armenian", Georgia, serif !important; -webkit-text-stroke: 0 !important; letter-spacing: .03em; }
+.s-end .sc1 { font-size: calc(var(--u) * 30) !important; top: calc(var(--u) * 470) !important; }
+.thanks-t { font-family: "Noto Serif Armenian", serif !important; font-weight: 300 !important; -webkit-text-stroke: 0 !important; font-size: calc(var(--u) * 34) !important; }
 </style>
 </head>
 <body>
@@ -210,7 +220,7 @@ window.INVITE = {
   names: { hy: ["Արման", "Անի"] },
   date: "2027-01-11T10:00",
   rsvp: { key: "narek-afeliya" },
-  music: false   // երգը դեռ չկա. հաճախորդի ֆայլը ստանալուց հետո՝ "song.mp3"
+  music: "song.m4a"   // Սարո Թովմասյան — Սերն ունի աստղեր, կտրված կրկներգից (41վ)
 };
 </script>
 <script src="/invites/core/core.js"></script>
@@ -259,11 +269,11 @@ window.INVITE = {
         '<div class="tx1 rv">Հրավիրում ենք Ձեզ մեզ հետ միասին բացելու մեր կյանքի նոր էջը։</div>' +
         '<div class="dt rv">' + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear() + "թ.</div>" +
         '<div class="tx2 rv">Ուրախ կլինենք կիսել Ձեզ հետ մեզ համար անկրկնելի օրվա բերկրանքը՝<i>մեր հարսանիքի օրվա։</i></div>' +
-        '<div class="mono rv" aria-hidden="true"><b>Ա</b><b>Ա</b></div>' +
+        '<div class="mono rv" aria-hidden="true"><b>A</b><b>A</b></div>' +
         car(["p5.jpg", "p1.jpg"], "smallcar bw") +
         '<div class="mo">' + MONN[d.getMonth()] + '</div><div class="cal">' + K.calendarCells() + '</div><div class="torn b"></div></section>' +
       // 4. վայրը
-      '<section class="ab s-loc">' + car(["p1.jpg", "p5.jpg"], "frame") + '<div class="t-loc sc">Վայրը</div>' +
+      '<section class="ab s-loc">' + car(["p2.jpg", "p5.jpg"], "frame") + '<div class="t-loc sc">Վայրը</div>' +
         '<div class="pl rv">Ռեստորան<br>«Narek Music Hall»</div><a class="btn" href="' + MAP + '" target="_blank" rel="noopener">ՔԱՐՏԵԶ</a>' +
         '<div class="ad rv">Գեղարքունիքի մարզ,<br>գ. Սարուխան</div><div class="torn b"></div></section>' +
       // 5. ծրագիր
@@ -305,7 +315,7 @@ window.INVITE = {
   // 1. բացման էկրան
   if (!K.PREVIEW) {
     var op = document.createElement("div"); op.className = "op"; op.setAttribute("role", "button"); op.tabIndex = 0;
-    op.innerHTML = '<div class="in"><div class="bg"></div><i class="ln l1"></i><i class="ln l2"></i><b class="mn1">A</b><b class="mn2">A</b>' +
+    op.innerHTML = '<div class="in"><div class="bg"></div><svg class="fl f1" viewBox="0 0 160 22" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><circle cx="3" cy="11" r="1.3" fill="#fff" stroke="none"/><circle cx="9" cy="11" r="1" fill="#fff" stroke="none"/><path d="M14 11C30 11 34 3 50 4C64 5 64 16 52 16C44 16 44 8 54 8C70 8 80 15 100 13C118 11 126 9 158 11"/><path d="M60 13C72 19 92 18 110 16" stroke-width=".8"/></svg><svg class="fl f2" viewBox="0 0 160 22" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><circle cx="3" cy="11" r="1.3" fill="#fff" stroke="none"/><circle cx="9" cy="11" r="1" fill="#fff" stroke="none"/><path d="M14 11C30 11 34 3 50 4C64 5 64 16 52 16C44 16 44 8 54 8C70 8 80 15 100 13C118 11 126 9 158 11"/><path d="M60 13C72 19 92 18 110 16" stroke-width=".8"/></svg><b class="mn1">A</b><b class="mn2">A</b>' +
       '<span class="na">ARMAN</span><span class="nb">ANI</span><div class="hint">Սեղմեք էկրանին,<br>որպեսզի բացեք հրավերը</div><div class="torn"></div></div>';
     document.body.appendChild(op); document.documentElement.classList.add("op-lock");
     var go = function () { if (op.classList.contains("bye")) return; try { if (C.music) K.music.play(); } catch (e) {} op.classList.add("bye"); document.documentElement.classList.remove("op-lock"); window.scrollTo(0, 0); setTimeout(function () { op.remove(); }, 1100); };
