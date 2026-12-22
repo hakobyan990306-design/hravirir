@@ -1,0 +1,76 @@
+/* «3D ծրար» — մոխրակապույտ ծրար, բորդո աստառ ու մոմ, փղոսկրագույն էջ. բաժինների եզրերը ծրարի կափարիչի ձև ունեն
+   Տառատեսակներ՝ Noto Serif Armenian 300 (անուններ, վերնագրեր), Coronet/Marck (կնիք, «&»), GHEA Mariam (տեքստ) */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@300;400&display=swap");
+@font-face { font-family: "Coronet"; src: url("../../fonts/ArmCoronetU.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-03FF, U+0500-FFFF; }
+@font-face { font-family: "Marck"; src: url("../../fonts/MarckScript-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "GHEA Mariam"; src: url("../../fonts/GHEAMariamReg.woff2") format("woff2"); font-display: swap; }
+:root {
+  --bg: #fcf8ef; --bg2: #ece5d8; --card: #fffdf8; --ink: #33424f; --soft: #6b7883; --acc: #7d1a2b; --line: rgba(51,66,79,.2); --blue: #8fa5b8; --blue2: #7f96aa; --gold: #b28a48;
+  --serif: "GHEA Mariam", Georgia, serif; --thin: "Noto Serif Armenian", Georgia, serif; --script: "Coronet", "Marck", cursive; --caps: var(--thin); --desk: #ddd4c5; --shadow: 0 18px 34px -26px rgba(51,66,79,.6);
+  --k-bg: #fcf8ef; --k-ink: #33424f; --k-accent: #7d1a2b; --k-font: "GHEA Mariam", serif;
+  --fan: radial-gradient(circle at 50% 100%, #64182a 0 9px, #dcb878 9px 10px, #64182a 10px 16px, #dcb878 16px 17px, #64182a 17px 23px, #dcb878 23px 24.4px, transparent 24.4px);
+}
+.h2 { font: 300 clamp(26px, 7.6vw, 34px)/1.3 var(--thin); color: var(--ink); margin-bottom: 16px; text-wrap: balance; }
+
+/* ---------- բացում ---------- */
+.e3 { background: radial-gradient(90% 60% at 42% 36%, #f6f0e5, #e4dac9 70%, #d6cab6); transition: opacity .55s; outline: 0; }
+.e3-host, .e3-host canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.e3-host canvas { opacity: 0; transition: opacity .35s; }
+.e3.on .e3-host canvas { opacity: 1; }
+.e3-poster { position: absolute; left: 50%; top: 50%; width: min(100vw, 55.4svh); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); transition: opacity .35s .2s; }
+.e3-poster img { width: 100%; height: 100%; display: block; }
+.e3-poster span { position: absolute; left: 50%; top: 51.6%; transform: translate(-50%, -50%) rotate(2.6deg); font: 400 clamp(22px, 7vw, 30px)/1 var(--script); color: #e08a99; white-space: nowrap; }
+.e3-poster small { font-size: .55em; margin: 0 .1em; }
+.e3.on .e3-poster { opacity: 0; }
+.e3-top { position: absolute; z-index: 2; left: 16px; right: 16px; top: calc(11svh + env(safe-area-inset-top, 0px)); text-align: center; color: #33424f; pointer-events: none; transition: opacity .5s, transform .6s; }
+.e3-top i { display: block; font: 400 12px/1.5 var(--thin); letter-spacing: .28em; color: #6a6153; }
+.e3-top b { display: block; margin-top: 12px; font: 300 clamp(24px, 7.2vw, 34px)/1.3 var(--thin); letter-spacing: .08em; text-wrap: balance; }
+.e3-top em { font: 400 1.05em/1 var(--script); color: #7d1a2b; }
+.e3 .hint { color: #5d5447; z-index: 2; bottom: calc(9svh + env(safe-area-inset-bottom, 0px)); font-size: 12.5px; text-transform: none; letter-spacing: .12em; }
+.e3:focus-visible .hint { outline: 2px solid #7d1a2b; outline-offset: 6px; }
+.e3.s1 .e3-top { opacity: 0; transform: translateY(-14px); }
+.e3.s1 .hint { opacity: 0; animation: none; }
+.e3.s4 { opacity: 0; }
+
+/* ---------- գլխավոր՝ լուսանկարը ծրարի մեջ ---------- */
+.hero { min-height: 100svh; padding: 0 0 128px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pk { position: relative; width: min(82vw, 370px); aspect-ratio: 1 / 1.02; margin-top: 22px; }
+.pk > * { position: absolute; }
+.pk-f { left: 0; right: 0; bottom: 60%; height: 40%; background: var(--fan) 0 0 / 50px 25px, var(--fan) 25px 12.5px / 50px 25px, #64182a; clip-path: polygon(0 100%, 46% 5%, 50% 0, 54% 5%, 100% 100%); }
+.pk-ph { left: 7%; right: 7%; top: 9%; bottom: 8%; border: 7px solid #fffdf8; box-shadow: 0 6px 18px rgba(51,66,79,.28); overflow: hidden; background: #ddd; }
+.pk-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.pk-s, .pk-b { left: 0; right: 0; bottom: 0; height: 60%; }
+.pk-s { background: var(--blue2); } .pk-s.l { clip-path: polygon(0 0, 54% 62%, 0 100%); } .pk-s.r { clip-path: polygon(100% 0, 46% 62%, 100% 100%); }
+.pk-b { filter: drop-shadow(0 -2px 3px rgba(40,54,66,.3)); }
+.pk-b::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #9bb0c2, var(--blue)); clip-path: polygon(0 100%, 45% 57%, 50% 54.5%, 55% 57%, 100% 100%); }
+.pk-w { left: 50%; bottom: 19%; width: 62px; height: 62px; margin-left: -31px; display: flex; align-items: center; justify-content: center; border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%; background: radial-gradient(circle at 36% 30%, #b23a4e, #8a1a2c 46%, #651020); box-shadow: 0 3px 7px rgba(40,20,20,.35), inset 0 0 0 7px rgba(101,16,32,.4); font: 400 22px/1 var(--script); color: #f0b9c1; }
+.pk-w small { font-size: .55em; margin: 0 1px; }
+.kick { margin-top: 26px; font: 400 12px/1.6 var(--thin); letter-spacing: .26em; color: var(--soft); }
+.hero .nm { margin-top: 8px; font: 300 clamp(34px, 10.4vw, 46px)/1.12 var(--thin); letter-spacing: .06em; color: var(--ink); }
+.hero .nm i { display: block; font: 400 .8em/1 var(--script); color: var(--acc); }
+.dt { margin-top: 12px; font: 400 17px var(--thin); letter-spacing: .2em; color: var(--soft); }
+.scrl { position: absolute; left: 0; right: 0; bottom: 74px; font: 400 11.5px var(--thin); letter-spacing: .22em; color: var(--soft); }
+.scrl i { display: block; width: 1px; height: 24px; margin: 8px auto 0; background: var(--acc); transform-origin: top; animation: e3-s 2s ease-in-out infinite; }
+@keyframes e3-s { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); } }
+@media (max-height: 740px) { .pk { width: min(66vw, 290px); } .kick { margin-top: 18px; } }
+
+/* ---------- բաժիններ՝ կափարիչի եզրով ---------- */
+.fl-d, .fl-w { color: #fff; padding: 74px 0 124px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 62px), 53% calc(100% - 3px), 50% 100%, 47% calc(100% - 3px), 0 calc(100% - 62px)); }
+.fl-d { background: #5d7488; } .fl-d .h2 { color: #fff; } .fl-d .p { font-size: 17px; }
+.when { padding-top: 48px; }
+.cal { padding: 22px 16px 18px; background: var(--card); box-shadow: var(--shadow); }
+.cal-h { font: 400 20px var(--thin); } .cal-y { color: var(--soft); }
+.left { margin-top: 38px; font: 400 15px var(--thin); color: var(--soft); }
+.cdn b { font-family: var(--thin); }
+.wide { padding: 0; } .wide img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.prg .t, .btn { letter-spacing: .06em; text-transform: none; font-size: 14px; }
+.prg .n { font: 300 22px/1.35 var(--thin); } .prg .tm { font-family: var(--thin); font-weight: 300; }
+.prg-line .btn { font-size: 13px; min-height: 44px; }
+.drs .dots i { box-shadow: 0 0 0 3px #5d7488, 0 0 0 4px rgba(255,255,255,.6); }
+.fl label { letter-spacing: .04em; text-transform: none; font-size: 13.5px; }
+.cdn span { text-transform: none; letter-spacing: .02em; font-size: 12.5px; }
+.fin { background: var(--fan) 0 0 / 50px 25px, var(--fan) 25px 12.5px / 50px 25px, #64182a; padding: 96px 0 140px; }
+.fin .wrap { width: min(84%, 380px); padding: 34px 20px; background: #fcf8ef; color: var(--ink); }
+.fin .h2 { margin-bottom: 8px; font-size: 24px; }
+.fnm { font: 300 clamp(22px, 6.6vw, 28px)/1.4 var(--thin); letter-spacing: .05em; color: var(--acc); } .fnm em { font: 400 1em var(--script); }
+@media (prefers-reduced-motion: reduce) { .scrl i { animation: none; } }
