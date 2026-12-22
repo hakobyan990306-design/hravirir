@@ -1,0 +1,102 @@
+/* «Ժանյակ» — բորդո դաջված ծրար, պատռված եզրերով փղոսկրագույն թղթեր, տառ առ տառ հայտնվող գրեր, ոսկե ծաղկեպսակ
+   Տառատեսակներ՝ Coronet/Marck (գեղագիր), Noto Serif Armenian 300 (մեծատառեր), GHEA Mariam (տեքստ) */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@300;400;500&display=swap");
+@font-face { font-family: "Coronet"; src: url("../../fonts/ArmCoronetU.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-03FF, U+0500-FFFF; }
+@font-face { font-family: "Marck"; src: url("../../fonts/MarckScript-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "GHEA Mariam"; src: url("../../fonts/GHEAMariamReg.woff2") format("woff2"); font-display: swap; }
+:root {
+  --bg: #4a1522; --bg2: #3a0f1a; --card: transparent; --ink: #5c1a29; --soft: #86555c; --acc: #6b1a2b; --line: rgba(107,26,43,.28); --paper: #f1e9dc;
+  --serif: "GHEA Mariam", Georgia, serif; --thin: "Noto Serif Armenian", Georgia, serif; --script: "Coronet", "Marck", cursive; --caps: var(--thin); --desk: #35101a; --shadow: none;
+  --k-bg: #f1e9dc; --k-ink: #5c1a29; --k-accent: #6b1a2b; --k-font: "GHEA Mariam", serif;
+  --linen: repeating-linear-gradient(0deg, rgba(120,90,60,.03) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(120,90,60,.014) 0 1px, transparent 1px 5px);
+}
+body { background: var(--desk); }
+main { background: repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px), #4a1522; }
+
+/* բացում */
+.lc { background: #4a1522; transition: opacity .5s; outline: 0; }
+.lc-p, .lc-h, .lc-h canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lc-p { object-fit: cover; }
+.lc-h canvas { opacity: 0; transition: opacity .4s; }
+.lc.on .lc-h canvas { opacity: 1; }
+.lc .hint { bottom: calc(7svh + env(safe-area-inset-bottom, 0px)); width: max-content; margin: 0 auto; padding: 10px 20px; border-radius: 99px; background: rgba(48,10,20,.72); color: #f6e3c4; font-size: 13px; letter-spacing: .08em; text-transform: none; }
+.lc:focus-visible .hint { outline: 2px solid #f6e3c4; }
+.lc.s1 .hint { opacity: 0; animation: none; transition: opacity .3s; }
+.lc.s4 { opacity: 0; }
+
+/* թերթեր */
+.sh { padding: 0; margin: 12px 10px; color: var(--ink); }
+.pp, .pp i { position: absolute; inset: 0; display: block; }
+.pp { filter: drop-shadow(0 5px 7px rgba(20,2,8,.45)); }
+.pp .e1 { background: #d8c9b4; }
+.pp .e2 { inset: 1.5px; background: var(--linen), var(--paper); }
+.bx { position: relative; padding: 62px 24px; }
+.lt { opacity: 1 !important; transform: none !important; }
+.lt .w { display: inline-block; white-space: nowrap; }
+.lt .w span { display: inline-block; opacity: 0; filter: blur(7px); transition: opacity .9s var(--d), filter .9s var(--d); }
+.lt.in .w span { opacity: 1; filter: none; }
+.sc { display: block; font: 400 clamp(40px, 12vw, 54px)/1.25 var(--script); color: var(--acc); }
+.cap { margin-top: 38px; font: 500 14.5px/1.4 var(--thin); letter-spacing: .06em; }
+.orn { width: 120px; height: 8px; margin: 12px auto; color: #a77c80; }
+.txt { margin: 14px auto 0; max-width: 300px; font-size: 16.5px; line-height: 1.75; text-wrap: balance; }
+
+/* գլխավոր */
+.hero { margin-top: 10px; }
+.hero .bx { min-height: calc(100svh - 24px); display: grid; place-items: center; padding: 40px 18px; }
+.hi, .hn { grid-area: 1 / 1; transition: opacity .8s; }
+.hi { opacity: 0; color: var(--acc); font-family: var(--thin); }
+.hi b { display: block; font: 300 clamp(25px, 7.6vw, 34px)/1.7 var(--thin); letter-spacing: .06em; }
+.hi .s { display: block; font-size: 17px; letter-spacing: .14em; color: #a77c80; }
+.intro .hi { opacity: 1; } .intro .hn, .intro .scrl { opacity: 0; }
+.intro .hn .lt .w span { opacity: 0; filter: blur(7px); }
+.kick { font: 400 13.5px/1.6 var(--thin); letter-spacing: .14em; }
+.hero .nm { position: relative; margin-top: 26px; padding: 0 0 .1em; font: 400 clamp(72px, 23vw, 104px)/1.1 var(--script); color: var(--acc); }
+.hero .nm .n1, .hero .nm .n2 { display: block; } .hero .nm .n1 { padding-right: 12%; } .hero .nm .n2 { padding-left: 14%; }
+.hero .nm .w { display: inline-block; } .hero .nm .w span { display: inline-block; }
+.hero .nm > i { position: absolute; right: 2%; top: 30%; font-size: 1.5em; line-height: 1; color: rgba(167,124,128,.36); }
+.scrl { position: absolute; left: 0; right: 0; bottom: 62px; font: 400 11.5px var(--thin); letter-spacing: .2em; color: var(--soft); transition: opacity .8s .6s; }
+.scrl i { display: block; width: 1px; height: 24px; margin: 8px auto 0; background: var(--acc); transform-origin: top; animation: lc-s 2s ease-in-out infinite; }
+@keyframes lc-s { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); } }
+
+/* լուսանկար */
+.arch { position: relative; width: min(74vw, 300px); margin: 0 auto; padding: 12px; border: 1px solid #b99598; border-radius: 999px 999px 0 0; }
+.arch::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(185,149,152,.55); border-radius: inherit; }
+.arch > div { position: relative; aspect-ratio: 3 / 4.7; border-radius: 999px 999px 0 0; overflow: hidden; }
+.arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arch > svg { position: absolute; z-index: 1; top: 56%; left: -10px; width: 20px; color: #a77c80; } .arch > svg:last-child { left: auto; right: -10px; }
+.ph .txt { margin-top: 30px; }
+.date { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin-top: 32px; font: 400 14.5px/1.4 var(--thin); }
+.date div { padding: 0 14px; border: solid var(--line); border-width: 0 1px; } .date em { display: block; font-style: normal; } .date b { display: block; font: 300 50px/1.15 var(--thin); color: var(--acc); }
+
+/* ծրագիր */
+.posy { width: min(78vw, 310px); height: auto; margin: -12px auto 12px; }
+.pr .orn { margin: 30px auto 20px; }
+.tm { font: 300 27px/1.2 var(--thin); color: var(--acc); }
+.tt { margin-top: 4px; font: 500 16.5px/1.4 var(--thin); }
+.pl { margin-top: 6px; font-size: 16px; line-height: 1.55; } .pl small { font-size: 14.5px; color: var(--soft); }
+.pl a { display: inline-block; padding: 11px 4px; font-size: 14.5px; color: var(--acc); text-underline-offset: 4px; }
+
+/* մանրամասներ */
+.dt .sc + .cap { margin-top: 20px; }
+.cdn b { font-family: var(--thin); } .cdn span { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.hs { display: flex; justify-content: center; gap: 12px; margin-top: 18px; } .hs svg { width: 36px; }
+.gal { color: #f3e6d6; } .gal section { padding: 44px 0; } .gal .sc { color: #f0d3a2; margin-bottom: 18px; }
+
+/* պատասխան */
+.rsvp .bx { padding: 138px 22px 70px; }
+.br { position: absolute; width: 92px; height: auto; } .b1 { left: 2px; top: -14px; transform: rotate(146deg); } .b2 { right: -8px; top: 316px; transform: rotate(-26deg); opacity: .9; }
+.sc2 { font: 400 42px/1 var(--script); color: #a77c80; } .big { font: 300 clamp(28px, 8.6vw, 38px)/1.3 var(--thin); letter-spacing: .05em; color: var(--acc); } .hide { display: none; }
+.rsvp .p { max-width: 220px; margin: 6px auto 0; }
+.sc2 { margin-bottom: 8px; } .rs { padding: 18px 6px 0; margin-top: 30px; }
+.fl label { letter-spacing: .02em; text-transform: none; font-size: 14px; }
+.btn { letter-spacing: .05em; text-transform: none; font-size: 15px; } .btn.fill { color: #f6e9d6; }
+
+/* ոսկե պսակ */
+.end { padding: 56px 0 30px; display: grid; place-items: center; }
+.wr, .en { grid-area: 1 / 1; } .wr { width: min(84vw, 360px); height: auto; }
+.en { font: 400 clamp(38px, 11.5vw, 52px)/1.25 var(--script); color: #f6e9d6; } .en > span { display: block; } .en i { display: block; color: #a8606c; }
+.wi { opacity: 0; transition: opacity .8s var(--d); } .go .wi { opacity: 1; }
+.ws { opacity: 0; transition: opacity 2s .5s; } .go .ws { opacity: .8; }
+.made { color: #cfa9a6; }
+@media (max-height: 700px) { .hero .nm { margin-top: 10px; } }
+@media (prefers-reduced-motion: reduce) { .lt .w span, .wi { transition: none; } .scrl i { animation: none; } }

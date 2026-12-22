@@ -19,6 +19,7 @@
   ];
   var CATS = { wedding: "Հարսանիք", engagement: "Նշանդրեք", baptism: "Կնունք", birthday: "Ծնունդ", baby: "Սեռի բացահայտում", corporate: "Կորպորատիվ" };
   var DESIGNS = [
+    { id: "lace", name: "Ժանյակ", cat: "wedding", colors: ["#4a1522", "#8d2438", "#d9a457", "#f1e9dc"], tag: "Նոր" },
     { id: "envelope-3d", name: "3D ծրար", cat: "wedding", colors: ["#8aa6bf", "#7d1a2b", "#dcb878", "#fcf8ef"], tag: "Նոր" },
     { id: "gala-midnight", name: "Կեսգիշեր", cat: "corporate", colors: ["#3a0711", "#6d0f20", "#e2ba70", "#f8ecd6"], tag: "Նոր" },
     { id: "corp-forum", name: "Ֆորում", cat: "corporate", colors: ["#0b1530", "#1a2a5c", "#d9b878", "#f6f4ef"], tag: "Նոր" },
@@ -88,14 +89,14 @@
 
   /* ===== Թարգմանություններ (ռուսերեն, անգլերեն) ===== */
   var NAMES = {
-    ru: { "envelope-3d": "3D-конверт", "silk-bow": "Шёлковая лента", "olive-seal": "Оливковая печать", "noir-rings": "Чёрное и золото", "polaroid": "Полароид", "mono-walk": "Монохром", "editorial": "Эдиториал", "nur": "Гранат", "terra": "Терра",
+    ru: { "lace": "Кружево", "envelope-3d": "3D-конверт", "silk-bow": "Шёлковая лента", "olive-seal": "Оливковая печать", "noir-rings": "Чёрное и золото", "polaroid": "Полароид", "mono-walk": "Монохром", "editorial": "Эдиториал", "nur": "Гранат", "terra": "Терра",
       "doll-car": "Кукла", "lavash": "Тарелка на счастье", "boarding": "Авиабилет", "scratch": "Скретч-карта", "bw-classic": "Чёрно-белый", "bw-script": "Нуар", "tuscany": "Тоскана", "peony": "Пион",
       "night-magic": "Волшебство", "cinema": "Кино", "atamhatik": "Атамгатик", "doves": "Голуби", "vinyl": "Мелодия любви", "taraz": "Тараз", "stained-glass": "Витраж", "lavender": "Лаванда",
       "post-letter": "Почта", "white-seal": "Белый конверт", "chandelier": "Люстра", "monogram": "Монограмма", "noir-sunset": "Чёрно-золотой закат", "blush-garden": "Розовый сад", "olive-letter": "Письмо",
       "classic-green": "Classic", "gold-gate": "Золотые ворота", "red-rose": "Красная роза", "gold-letter": "Золотая печать", "ring-velvet": "Кольцо", "boho-arch": "Арка", "narot": "Нарот", "candle": "Свеча",
       "baptism-silver": "Голубое серебро", "angel-boy": "Маленький ангел", "angel-wings": "Ангел", "white-ribbon": "Лента", "eucalyptus": "Эвкалипт", "castle": "Принцесса", "pocket-watch": "Часы", "gift-rainbow": "Подарок", "champagne": "Шампанское",
       "space-rocket": "Космос", "balloon-sky": "Воздушный шар", "memories": "Воспоминания", "elegance": "Элеганс", "bordeaux": "Бордо", "ivory": "Свет", "teddy": "Мишутка", "gala-midnight": "Полночь", "corp-forum": "Форум", "corp-jubilee": "Юбилей", "ny-globe": "Снежный шар", "ny-fireworks": "Фейерверк", "ny-tree": "Ёлка", "teddy-hotel": "Отель мишек" },
-    en: { "envelope-3d": "3D Envelope", "silk-bow": "Silk Ribbon", "olive-seal": "Olive Seal", "noir-rings": "Black & Gold", "polaroid": "Polaroid", "mono-walk": "Monochrome Walk", "editorial": "Editorial", "nur": "Pomegranate", "terra": "Terra",
+    en: { "lace": "Lace", "envelope-3d": "3D Envelope", "silk-bow": "Silk Ribbon", "olive-seal": "Olive Seal", "noir-rings": "Black & Gold", "polaroid": "Polaroid", "mono-walk": "Monochrome Walk", "editorial": "Editorial", "nur": "Pomegranate", "terra": "Terra",
       "doll-car": "The Doll", "lavash": "Plate for Luck", "boarding": "Boarding Pass", "scratch": "Scratch Card", "bw-classic": "Black & White", "bw-script": "Noir", "tuscany": "Tuscany", "peony": "Peony",
       "night-magic": "Night Magic", "cinema": "Cinema", "atamhatik": "First Tooth", "doves": "Doves", "vinyl": "Love Melody", "taraz": "Taraz", "stained-glass": "Stained Glass", "lavender": "Lavender",
       "post-letter": "Post Letter", "white-seal": "White Envelope", "chandelier": "Chandelier", "monogram": "Monogram", "noir-sunset": "Noir Sunset", "blush-garden": "Blush Garden", "olive-letter": "The Letter",
