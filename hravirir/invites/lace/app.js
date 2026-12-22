@@ -92,7 +92,7 @@
       if (K.PREVIEW || !gl()) { state = "flat"; return; }
       e.onkeydown = function (k) { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); e.click(); } };
       function go() { if (wait) e.click(); }
-      import("./scene.js?v=1").then(function (m) { return m.start({ host: document.getElementById("lch") }); }).then(function (s) {
+      import("./scene.js?v=2").then(function (m) { return m.start({ host: document.getElementById("lch") }); }).then(function (s) {
         scene = s; state = "3d"; if (K.Q.has("t3d")) window.__e3 = s; if (!calm) { o.steps = [[0, "s1"], [1950, "s4"]]; o.done = 2250; }
         e.classList.add("on"); setTimeout(function () { var p = e.querySelector(".lc-p"); if (p) p.remove(); }, 500); go();
       }).catch(function (x) { console.warn("3D:", x && x.message); state = "flat"; go(); });

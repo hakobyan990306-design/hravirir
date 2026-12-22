@@ -94,7 +94,7 @@ export async function start(o) {
   var host = o.host, w0 = host.clientWidth || 375, h0 = host.clientHeight || 812, asp = w0 / h0, VW = HH * asp * 1.03, VH = HH * 1.03;
   var sc = new T.Scene(); sc.environment = studio(r); var cam = new T.PerspectiveCamera(28, asp, .1, 60), CZ = HH / 2 / Math.tan(14 * Math.PI / 180); cam.position.z = CZ;
   var key = new T.DirectionalLight("#fff5ea", 2.8), kx = -Math.min(VW, 5) * .55 - 2; key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.bias = -.0006; key.shadow.normalBias = .02;
-  var R = Math.max(VW, VH) * .75; Object.assign(key.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: .5, far: 40 }); sc.add(key);
+  var R = Math.max(VW, VH) * .75; key.shadow.normalBias = 0; if (R > 9) { key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0013; } Object.assign(key.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: .5, far: 40 }); sc.add(key);
 
   // թուղթ
   var pc = cnv(512, 512), px = pc[1], pd = px.createImageData(512, 512), rr = rng(11), row = 0; for (var i = 0; i < 512 * 512; i++) { if (i % 512 === 0) row = (rr() - .5) * 9; var v = (rr() - .5) * 9 + row; pd.data[i * 4] = 240 + v; pd.data[i * 4 + 1] = 232 + v; pd.data[i * 4 + 2] = 219 + v; pd.data[i * 4 + 3] = 255; } px.putImageData(pd, 0, 0);
